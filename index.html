@@ -183,6 +183,16 @@
             }
         }
 
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes searchPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
         /* REVEAL */
         .reveal {
             opacity: 0;
@@ -609,6 +619,104 @@
             display: flex;
             flex-direction: column;
             position: relative;
+        }
+
+        /* ANIMASI PENCARIAN GOOGLE BESAR, JELAS & LAMBAT */
+        .google-search-splash {
+            position: absolute;
+            inset: 0;
+            background: #ffffff;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 14px;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+
+        .google-search-splash.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .g-logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 1px;
+        }
+        .g-c1 { color: #4285f4; }
+        .g-c2 { color: #ea4335; }
+        .g-c3 { color: #fbbc05; }
+        .g-c4 { color: #4285f4; }
+        .g-c5 { color: #34a853; }
+        .g-c6 { color: #ea4335; }
+
+        .g-search-box {
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid #94a3b8;
+            border-radius: 999px;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+            margin-bottom: 12px;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .g-search-box.typing-active {
+            border-color: #2563eb;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+        }
+
+        .g-search-icon {
+            color: #4285f4;
+            font-size: 12px;
+            flex-shrink: 0;
+            animation: searchPulse 2s ease-in-out infinite;
+        }
+
+        .g-query-text {
+            flex: 1;
+            font-size: 10.2px;
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: left;
+            letter-spacing: -0.01em;
+        }
+
+        .g-cursor {
+            display: inline-block;
+            width: 1.5px;
+            height: 12px;
+            background: #2563eb;
+            margin-left: 1.5px;
+            vertical-align: middle;
+            animation: cursorBlink 0.85s infinite;
+        }
+
+        .g-status-line {
+            font-size: 8.5px;
+            font-weight: 700;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            min-height: 14px;
+        }
+
+        .g-status-line i {
+            color: #2563eb;
         }
 
         .phone-glare {
@@ -1062,6 +1170,26 @@
                                         <i class="fas fa-battery-full"></i>
                                     </span>
                                 </div>
+
+                                <!-- TAMPILAN AWAL HANYA PENCARIAN GOOGLE; MENGETIK SAAT HP MENGHADAP USER -->
+                                <div id="googleSearchSplash" class="google-search-splash">
+                                    <div class="g-logo">
+                                        <span class="g-c1">G</span>
+                                        <span class="g-c2">o</span>
+                                        <span class="g-c3">o</span>
+                                        <span class="g-c4">g</span>
+                                        <span class="g-c5">l</span>
+                                        <span class="g-c6">e</span>
+                                    </div>
+                                    <div id="googleSearchBox" class="g-search-box">
+                                        <i class="fas fa-magnifying-glass g-search-icon"></i>
+                                        <span class="g-query-text">
+                                            <span id="typedDomain"></span><span class="g-cursor"></span>
+                                        </span>
+                                    </div>
+                                    <div id="searchStatusText" class="g-status-line"></div>
+                                </div>
+
                                 <iframe id="financeReportFrame" src="laporan-keuangan.html" class="phone-iframe" title="Preview Laporan Keuangan UMKM"></iframe>
                                 <div class="phone-homebar"></div>
                             </div>
@@ -1156,6 +1284,46 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Animasi pencarian Google berjalan saat HP mulai menghadap ke user
+            const splashEl = document.getElementById('googleSearchSplash');
+            const searchBoxEl = document.getElementById('googleSearchBox');
+            const typedEl = document.getElementById('typedDomain');
+            const statusEl = document.getElementById('searchStatusText');
+            const targetQuery = 'rekap.namabisnis.com';
+
+            let typingStarted = false;
+            let typingFinished = false;
+            let typeInterval = null;
+            let openTimeout = null;
+
+            function startGoogleSearchTyping() {
+                if (typingStarted || typingFinished || !splashEl || !typedEl) return;
+                typingStarted = true;
+
+                let idx = 0;
+                if (searchBoxEl) searchBoxEl.classList.add('typing-active');
+                if (statusEl) {
+                    statusEl.innerHTML = '<i class="fas fa-keyboard"></i> Mengetik di Google...';
+                }
+
+                // Kecepatan mengetik lebih lambat & jelas (145ms per huruf)
+                typeInterval = setInterval(() => {
+                    idx++;
+                    typedEl.textContent = targetQuery.slice(0, idx);
+
+                    if (idx >= targetQuery.length) {
+                        clearInterval(typeInterval);
+                        typingFinished = true;
+                        if (statusEl) {
+                            statusEl.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Membuka rekap.bisniskamu.com...';
+                        }
+                        openTimeout = setTimeout(() => {
+                            splashEl.classList.add('hide');
+                        }, 900);
+                    }
+                }, 145);
+            }
+
             // Hover & sentuh: arahkan HP menghadap ke depan secara lembut
             const phoneMockup = document.getElementById('phoneMockup');
             const phoneBob = document.getElementById('phoneBob');
@@ -1172,6 +1340,9 @@
                     phoneHint.innerHTML = isFront
                         ? '<i class="fas fa-check-circle"></i> Menghadap Anda • Ketuk luar untuk kembali'
                         : '<i class="fas fa-hand-pointer"></i> Sentuh atau arahkan kursor ke HP';
+                }
+                if (isFront) {
+                    startGoogleSearchTyping();
                 }
             }
 
