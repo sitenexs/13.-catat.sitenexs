@@ -13,7 +13,7 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes modalPop {
-    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
   html, body {
@@ -22,18 +22,18 @@
   }
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background: #f8fafc;
-    color: #0f172a;
-    font-size: 9.5px;
+    background: #fafaf9;
+    color: #1c1917;
+    font-size: 9px;
     display: flex;
     flex-direction: column;
   }
 
-  /* BAGIAN ATAS TETAP (TIDAK IKUT TER-SCROLL): NAVBAR + CARD LABA BERSIH */
+  /* HEADER & LABA BERSIH TETAP DI ATAS */
   .sticky-top-section {
-    background: #f8fafc;
+    background: #fafaf9;
     padding: 8px 9px 6px 9px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e7e5e4;
     flex-shrink: 0;
     z-index: 20;
   }
@@ -43,7 +43,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 6px;
-    animation: slideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: slideIn 0.5s ease both;
   }
   .brand-wrap {
     display: flex;
@@ -51,52 +51,61 @@
     gap: 5px;
   }
   .brand-badge {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     border-radius: 6px;
-    background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 8.5px;
+    font-size: 8px;
   }
-  .app-title { font-weight: 800; font-size: 9.8px; color: #0f172a; letter-spacing: -0.02em; }
+  .app-title {
+    font-weight: 800;
+    font-size: 9.5px;
+    color: #1c1917;
+    letter-spacing: -0.02em;
+  }
   .period-pill {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1d4ed8;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
     font-weight: 700;
-    font-size: 7.2px;
+    font-size: 7px;
     padding: 2px 6px;
     border-radius: 99px;
   }
 
-  /* KARTU LABA BERSIH CERAH */
+  /* KARTU LABA BERSIH TEMA EMERALD-TEAL */
   .profit-card {
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 70%, #1e40af 100%);
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
     color: #ffffff;
     border-radius: 11px;
     padding: 8.5px 10px;
-    animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+    animation: slideIn 0.55s ease 0.05s both;
   }
   .profit-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.5px;
+    margin-bottom: 2px;
   }
-  .profit-label { font-size: 7.5px; color: #dbeafe; font-weight: 600; }
+  .profit-label {
+    font-size: 7.3px;
+    color: #ccfbf1;
+    font-weight: 600;
+  }
   .margin-badge {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.2);
     color: #ffffff;
-    font-size: 6.8px;
+    font-size: 6.6px;
     font-weight: 700;
     padding: 1px 5px;
     border-radius: 99px;
   }
   .profit-val {
-    font-size: 14px;
+    font-size: 13.8px;
     font-weight: 800;
     letter-spacing: -0.02em;
     color: #ffffff;
@@ -107,45 +116,47 @@
     justify-content: space-between;
     align-items: center;
     padding-top: 4.5px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-    font-size: 7.2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 7px;
   }
   .profit-tag {
     display: inline-flex;
     align-items: center;
     gap: 2.5px;
-    background: #ecfdf5;
-    color: #059669;
+    background: #ffffff;
+    color: #047857;
     padding: 1px 5px;
     border-radius: 99px;
     font-weight: 800;
   }
-  .saldo-info { color: #eff6ff; font-weight: 600; }
-  .saldo-info strong { color: #ffffff; font-weight: 800; }
+  .saldo-info {
+    color: #f0fdfa;
+    font-weight: 600;
+  }
 
-  /* AREA KONTEN YANG BISA DI-SCROLL */
+  /* KONTEN SCROLL */
   .scroll-content {
     flex: 1;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding: 7px 9px 54px 9px;
+    padding: 7px 9px 52px 9px;
   }
   .scroll-content::-webkit-scrollbar { width: 2.5px; }
-  .scroll-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+  .scroll-content::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 99px; }
 
-  /* RINGKASAN PEMASUKAN & PENGELUARAN */
+  /* MASUK & KELUAR */
   .stats-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5.5px;
     margin-bottom: 7px;
-    animation: slideIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    animation: slideIn 0.6s ease 0.1s both;
   }
   .stat-box {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e5e4;
     border-radius: 9px;
-    padding: 6.5px 7px;
+    padding: 6.5px 7.5px;
   }
   .stat-head {
     display: flex;
@@ -153,65 +164,113 @@
     justify-content: space-between;
     margin-bottom: 2px;
   }
-  .stat-title { font-size: 7.4px; color: #64748b; font-weight: 700; }
+  .stat-title {
+    font-size: 7.2px;
+    color: #78716c;
+    font-weight: 700;
+  }
   .stat-pill-in {
-    width: 14px; height: 14px; border-radius: 4px;
-    background: #ecfdf5; color: #059669;
-    display: flex; align-items: center; justify-content: center; font-size: 7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: #ecfdf5;
+    color: #059669;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6.8px;
   }
   .stat-pill-out {
-    width: 14px; height: 14px; border-radius: 4px;
-    background: #fef2f2; color: #dc2626;
-    display: flex; align-items: center; justify-content: center; font-size: 7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: #fff1f2;
+    color: #e11d48;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6.8px;
   }
-  .stat-in { color: #059669; font-weight: 800; font-size: 9px; }
-  .stat-out { color: #dc2626; font-weight: 800; font-size: 9px; }
+  .stat-in {
+    color: #047857;
+    font-weight: 800;
+    font-size: 8.8px;
+  }
+  .stat-out {
+    color: #be123c;
+    font-weight: 800;
+    font-size: 8.8px;
+  }
 
-  /* LINE CHART HALUS & TIPIS */
+  /* GRAFIK LINE HALUS */
   .card-panel {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e5e4;
     border-radius: 9px;
     padding: 7.5px 8.5px;
     margin-bottom: 7px;
-    animation: slideIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+    animation: slideIn 0.6s ease 0.15s both;
   }
   .panel-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
-  .panel-title { font-size: 8px; font-weight: 800; color: #0f172a; }
-  .chart-legend { display: flex; gap: 6px; font-size: 6.8px; color: #64748b; font-weight: 700; }
-  .dot-in { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #2563eb; margin-right: 2px; }
-  .dot-out { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #f59e0b; margin-right: 2px; }
+  .panel-title {
+    font-size: 7.8px;
+    font-weight: 800;
+    color: #1c1917;
+  }
+  .chart-legend {
+    display: flex;
+    gap: 6px;
+    font-size: 6.6px;
+    color: #78716c;
+    font-weight: 700;
+  }
+  .dot-in {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #0d9488;
+    margin-right: 2px;
+  }
+  .dot-out {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fb7185;
+    margin-right: 2px;
+  }
   .line-svg {
     width: 100%;
-    height: 54px;
+    height: 52px;
     display: block;
   }
   .x-labels {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     text-align: center;
-    font-size: 6.8px;
-    color: #94a3b8;
+    font-size: 6.6px;
+    color: #a8a29e;
     font-weight: 700;
     margin-top: 2px;
   }
 
-  /* DONUT CHART HALUS & TIPIS */
+  /* GRAFIK BULAT (DONUT) */
   .donut-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5.5px;
     margin-bottom: 7px;
-    animation: slideIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+    animation: slideIn 0.6s ease 0.2s both;
   }
   .donut-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e5e4;
     border-radius: 9px;
     padding: 7px;
     display: flex;
@@ -220,16 +279,16 @@
   }
   .donut-title {
     width: 100%;
-    font-size: 7.3px;
+    font-size: 7.2px;
     font-weight: 800;
-    color: #334155;
+    color: #292524;
     margin-bottom: 5px;
     text-align: left;
   }
   .donut-ring-wrap {
     position: relative;
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     margin-bottom: 5px;
   }
   .donut-ring {
@@ -242,21 +301,21 @@
   }
   .donut-in {
     background: conic-gradient(
-      #3b82f6 0% 65%,
-      #10b981 65% 90%,
-      #e2e8f0 90% 100%
+      #0d9488 0% 65%,
+      #34d399 65% 90%,
+      #e7e5e4 90% 100%
     );
   }
   .donut-out {
     background: conic-gradient(
       #f43f5e 0% 58%,
-      #f59e0b 58% 85%,
-      #e2e8f0 85% 100%
+      #fbbf24 58% 85%,
+      #e7e5e4 85% 100%
     );
   }
   .donut-hole {
-    width: 39px;
-    height: 39px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: #ffffff;
     display: flex;
@@ -264,10 +323,9 @@
     justify-content: center;
   }
   .donut-pct {
-    font-size: 8px;
+    font-size: 7.8px;
     font-weight: 800;
-    color: #0f172a;
-    line-height: 1;
+    color: #1c1917;
   }
   .donut-list {
     width: 100%;
@@ -279,8 +337,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 6.8px;
-    color: #475569;
+    font-size: 6.7px;
+    color: #57534e;
     font-weight: 600;
   }
   .donut-lbl {
@@ -296,18 +354,19 @@
   }
   .donut-val {
     font-weight: 800;
-    color: #0f172a;
+    color: #1c1917;
   }
 
-  /* TRANSAKSI TERAKHIR */
+  /* TRANSAKSI */
   .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     margin-bottom: 4.5px;
-    animation: slideIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+    animation: slideIn 0.6s ease 0.25s both;
   }
-  .section-lbl { font-size: 8.2px; font-weight: 800; color: #0f172a; }
+  .section-lbl {
+    font-size: 8px;
+    font-weight: 800;
+    color: #1c1917;
+  }
   .tx-list {
     display: flex;
     flex-direction: column;
@@ -315,34 +374,52 @@
   }
   .tx-item {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e5e4;
     border-radius: 8px;
     padding: 5.5px 7px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    animation: slideIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: slideIn 0.6s ease 0.3s both;
   }
-  .tx-item:nth-child(1) { animation-delay: 0.36s; }
-  .tx-item:nth-child(2) { animation-delay: 0.42s; }
-  .tx-item:nth-child(3) { animation-delay: 0.48s; }
-  .tx-left { display: flex; align-items: center; gap: 5.5px; }
+  .tx-left {
+    display: flex;
+    align-items: center;
+    gap: 5.5px;
+  }
   .tx-badge-in, .tx-badge-out {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 7.8px;
+    font-size: 7.5px;
     flex-shrink: 0;
   }
-  .tx-badge-in { background: #ecfdf5; color: #059669; }
-  .tx-badge-out { background: #fef2f2; color: #dc2626; }
-  .tx-name { font-weight: 700; font-size: 8.2px; color: #0f172a; }
-  .tx-meta { font-size: 6.8px; color: #64748b; }
-  .tx-plus { font-weight: 800; font-size: 8.2px; color: #059669; }
-  .tx-minus { font-weight: 800; font-size: 8.2px; color: #dc2626; }
+  .tx-badge-in {
+    background: #ecfdf5;
+    color: #059669;
+  }
+  .tx-badge-out {
+    background: #fff1f2;
+    color: #e11d48;
+  }
+  .tx-name {
+    font-weight: 700;
+    font-size: 8px;
+    color: #1c1917;
+  }
+  .tx-plus {
+    font-weight: 800;
+    font-size: 8px;
+    color: #047857;
+  }
+  .tx-minus {
+    font-weight: 800;
+    font-size: 8px;
+    color: #be123c;
+  }
 
   /* FOOTER NAVBAR 5 MENU — RAPI, TANPA BAYANGAN & BERWARNA */
   .app-bottom-nav {
@@ -352,7 +429,7 @@
     bottom: 0;
     height: 44px;
     background: #ffffff;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #e7e5e4;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
@@ -367,9 +444,9 @@
     align-items: center;
     justify-content: center;
     gap: 1.5px;
-    color: #475569;
+    color: #57534e;
     font-family: inherit;
-    font-size: 6.5px;
+    font-size: 6.4px;
     font-weight: 700;
     cursor: pointer;
     padding: 3px 0;
@@ -377,19 +454,19 @@
     transition: background-color 0.2s ease, color 0.2s ease;
   }
   .bnav-btn i {
-    font-size: 9.5px;
+    font-size: 9px;
   }
-  .bnav-btn.nav-ringkasan i { color: #2563eb; }
-  .bnav-btn.nav-riwayat i { color: #8b5cf6; }
-  .bnav-btn.nav-rekap i { color: #10b981; }
-  .bnav-btn.nav-kas i { color: #f59e0b; }
+  .bnav-btn.nav-ringkasan i { color: #0d9488; }
+  .bnav-btn.nav-riwayat i { color: #0284c7; }
+  .bnav-btn.nav-rekap i { color: #059669; }
+  .bnav-btn.nav-kas i { color: #d97706; }
 
   .bnav-btn.active {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #f0fdfa;
+    color: #0f766e;
   }
   .bnav-btn:hover {
-    background: #f1f5f9;
+    background: #f5f5f4;
   }
 
   .bnav-add-wrap {
@@ -404,21 +481,21 @@
     width: 24px;
     height: 24px;
     border-radius: 7px;
-    background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 9.5px;
+    font-size: 9px;
     transition: transform 0.2s ease;
   }
   .bnav-add-wrap:hover .bnav-add-circle {
     transform: scale(1.06);
   }
   .bnav-add-label {
-    font-size: 6.5px;
+    font-size: 6.4px;
     font-weight: 800;
-    color: #0f172a;
+    color: #1c1917;
     margin-top: 1.5px;
   }
 
@@ -427,7 +504,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.45);
+    background: rgba(28, 25, 23, 0.42);
     z-index: 80;
     align-items: center;
     justify-content: center;
@@ -438,59 +515,53 @@
   }
   .sub-modal-card {
     width: 100%;
-    max-width: 215px;
+    max-width: 210px;
     background: #ffffff;
-    border: 1.5px solid #cbd5e1;
+    border: 1.5px solid #d6d3d1;
     border-radius: 13px;
     padding: 11px 10px;
     text-align: center;
-    animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: modalPop 0.22s ease both;
   }
   .sub-modal-icon {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 8px;
-    background: #eff6ff;
-    color: #2563eb;
+    background: #ecfdf5;
+    color: #059669;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11.5px;
+    font-size: 11px;
     margin: 0 auto 5px auto;
   }
   .sub-modal-menu {
     display: inline-block;
-    font-size: 6.8px;
+    font-size: 6.6px;
     font-weight: 700;
-    color: #2563eb;
-    background: #eff6ff;
+    color: #047857;
+    background: #ecfdf5;
     padding: 1.5px 6px;
     border-radius: 99px;
     margin-bottom: 4px;
   }
   .sub-modal-title {
-    font-size: 9.5px;
+    font-size: 9.2px;
     font-weight: 800;
-    color: #0f172a;
-    margin-bottom: 4px;
-  }
-  .sub-modal-desc {
-    font-size: 7.2px;
-    color: #64748b;
-    line-height: 1.35;
-    margin-bottom: 7px;
+    color: #1c1917;
+    margin-bottom: 6px;
   }
   .sub-modal-price {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #fafaf9;
+    border: 1px solid #e7e5e4;
     border-radius: 8px;
     padding: 5px 6px;
     margin-bottom: 7px;
   }
   .sub-price-main {
-    font-size: 10px;
+    font-size: 9.8px;
     font-weight: 800;
-    color: #0f172a;
+    color: #047857;
   }
   .sub-modal-actions {
     display: flex;
@@ -505,9 +576,9 @@
     width: 100%;
     padding: 5.5px 8px;
     border-radius: 7px;
-    background: #2563eb;
+    background: #059669;
     color: #ffffff;
-    font-size: 7.4px;
+    font-size: 7.2px;
     font-weight: 800;
     text-decoration: none;
     border: none;
@@ -517,22 +588,22 @@
     width: 100%;
     padding: 4.5px 8px;
     border-radius: 7px;
-    background: #f1f5f9;
-    color: #475569;
-    font-size: 7px;
+    background: #f5f5f4;
+    color: #57534e;
+    font-size: 6.8px;
     font-weight: 700;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e5e4;
     cursor: pointer;
   }
 </style>
 </head>
 <body>
-  <!-- BAGIAN ATAS TETAP -->
+  <!-- ATAS TETAP -->
   <div class="sticky-top-section">
     <div class="top-bar">
       <div class="brand-wrap">
-        <div class="brand-badge"><i class="fas fa-wallet"></i></div>
-        <div class="app-title">Laporan Keuangan</div>
+        <div class="brand-badge"><i class="fas fa-coins"></i></div>
+        <div class="app-title">Keuangan</div>
       </div>
       <span class="period-pill">Nov 2026</span>
     </div>
@@ -540,7 +611,7 @@
     <div class="profit-card">
       <div class="profit-top">
         <div class="profit-label">Laba Bersih</div>
-        <span class="margin-badge">Margin 39,6%</span>
+        <span class="margin-badge">39,6%</span>
       </div>
       <div class="profit-val">Rp 8.450.000</div>
       <div class="profit-footer">
@@ -550,7 +621,7 @@
     </div>
   </div>
 
-  <!-- AREA KONTEN BISA DI-SCROLL -->
+  <!-- KONTEN SCROLL -->
   <div class="scroll-content">
     <div class="stats-row">
       <div class="stat-box">
@@ -569,7 +640,7 @@
       </div>
     </div>
 
-    <!-- GRAFIK LINE HALUS & TIPIS -->
+    <!-- GRAFIK LINE HALUS -->
     <div class="card-panel">
       <div class="panel-head">
         <span class="panel-title">Arus Kas</span>
@@ -578,29 +649,27 @@
           <span><i class="dot-out"></i>Keluar</span>
         </div>
       </div>
-      <svg class="line-svg" viewBox="0 0 220 56" aria-label="Grafik Arus Kas">
+      <svg class="line-svg" viewBox="0 0 220 54" aria-label="Grafik Arus Kas">
         <defs>
-          <linearGradient id="softAreaIn" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.14" />
-            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0" />
+          <linearGradient id="tealAreaIn" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d9488" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#0d9488" stop-opacity="0.0" />
           </linearGradient>
         </defs>
-        <line x1="16" y1="10" x2="204" y2="10" stroke="#f1f5f9" stroke-width="0.7" />
-        <line x1="16" y1="25" x2="204" y2="25" stroke="#f1f5f9" stroke-width="0.7" />
-        <line x1="16" y1="40" x2="204" y2="40" stroke="#f1f5f9" stroke-width="0.7" />
-        <line x1="16" y1="52" x2="204" y2="52" stroke="#e2e8f0" stroke-width="0.8" />
+        <line x1="16" y1="10" x2="204" y2="10" stroke="#f5f5f4" stroke-width="0.7" />
+        <line x1="16" y1="24" x2="204" y2="24" stroke="#f5f5f4" stroke-width="0.7" />
+        <line x1="16" y1="38" x2="204" y2="38" stroke="#f5f5f4" stroke-width="0.7" />
+        <line x1="16" y1="50" x2="204" y2="50" stroke="#e7e5e4" stroke-width="0.8" />
 
-        <polygon points="16,38 63,30 110,23 157,17 204,11 204,52 16,52" fill="url(#softAreaIn)" />
+        <polygon points="16,36 63,28 110,22 157,16 204,11 204,50 16,50" fill="url(#tealAreaIn)" />
+        <polyline points="16,43 63,41 110,42 157,37 204,35" fill="none" stroke="#fb7185" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="16,36 63,28 110,22 157,16 204,11" fill="none" stroke="#0d9488" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
 
-        <polyline points="16,45 63,43 110,44 157,39 204,37" fill="none" stroke="#f59e0b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-
-        <polyline points="16,38 63,30 110,23 157,17 204,11" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-
-        <circle cx="16" cy="38" r="1.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" />
-        <circle cx="63" cy="30" r="1.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" />
-        <circle cx="110" cy="23" r="1.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" />
-        <circle cx="157" cy="17" r="1.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" />
-        <circle cx="204" cy="11" r="2.1" fill="#2563eb" stroke="#ffffff" stroke-width="1.1" />
+        <circle cx="16" cy="36" r="1.7" fill="#ffffff" stroke="#0d9488" stroke-width="1.15" />
+        <circle cx="63" cy="28" r="1.7" fill="#ffffff" stroke="#0d9488" stroke-width="1.15" />
+        <circle cx="110" cy="22" r="1.7" fill="#ffffff" stroke="#0d9488" stroke-width="1.15" />
+        <circle cx="157" cy="16" r="1.7" fill="#ffffff" stroke="#0d9488" stroke-width="1.15" />
+        <circle cx="204" cy="11" r="2" fill="#0d9488" stroke="#ffffff" stroke-width="1.1" />
       </svg>
       <div class="x-labels">
         <span>M1</span>
@@ -611,10 +680,10 @@
       </div>
     </div>
 
-    <!-- GRAFIK BULAT (DONUT CHART) HALUS & TIPIS -->
+    <!-- GRAFIK BULAT (DONUT) -->
     <div class="donut-grid">
       <div class="donut-card">
-        <div class="donut-title">Pemasukan Terbanyak</div>
+        <div class="donut-title">Masuk Terbanyak</div>
         <div class="donut-ring-wrap">
           <div class="donut-ring donut-in">
             <div class="donut-hole">
@@ -624,22 +693,22 @@
         </div>
         <div class="donut-list">
           <div class="donut-row">
-            <span class="donut-lbl"><span class="swatch" style="background:#3b82f6;"></span>Kasir</span>
+            <span class="donut-lbl"><span class="swatch" style="background:#0d9488;"></span>Kasir</span>
             <span class="donut-val">65%</span>
           </div>
           <div class="donut-row">
-            <span class="donut-lbl"><span class="swatch" style="background:#10b981;"></span>Katering</span>
+            <span class="donut-lbl"><span class="swatch" style="background:#34d399;"></span>Katering</span>
             <span class="donut-val">25%</span>
           </div>
           <div class="donut-row">
-            <span class="donut-lbl"><span class="swatch" style="background:#cbd5e1;"></span>Lainnya</span>
+            <span class="donut-lbl"><span class="swatch" style="background:#e7e5e4;"></span>Lainnya</span>
             <span class="donut-val">10%</span>
           </div>
         </div>
       </div>
 
       <div class="donut-card">
-        <div class="donut-title">Pengeluaran Terbanyak</div>
+        <div class="donut-title">Keluar Terbanyak</div>
         <div class="donut-ring-wrap">
           <div class="donut-ring donut-out">
             <div class="donut-hole">
@@ -653,56 +722,40 @@
             <span class="donut-val">58%</span>
           </div>
           <div class="donut-row">
-            <span class="donut-lbl"><span class="swatch" style="background:#f59e0b;"></span>Operasional</span>
+            <span class="donut-lbl"><span class="swatch" style="background:#fbbf24;"></span>Operasional</span>
             <span class="donut-val">27%</span>
           </div>
           <div class="donut-row">
-            <span class="donut-lbl"><span class="swatch" style="background:#cbd5e1;"></span>Kemasan</span>
+            <span class="donut-lbl"><span class="swatch" style="background:#e7e5e4;"></span>Kemasan</span>
             <span class="donut-val">15%</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TRANSAKSI TERAKHIR -->
+    <!-- TRANSAKSI -->
     <div class="section-head">
-      <div class="section-lbl">Transaksi Terakhir</div>
+      <div class="section-lbl">Transaksi</div>
     </div>
     <div class="tx-list">
       <div class="tx-item">
         <div class="tx-left">
           <div class="tx-badge-in"><i class="fas fa-cash-register"></i></div>
-          <div>
-            <div class="tx-name">Penjualan Kasir</div>
-            <div class="tx-meta">Hari ini • QRIS</div>
-          </div>
+          <div class="tx-name">Penjualan Kasir</div>
         </div>
         <div class="tx-plus">+Rp 1.450.000</div>
       </div>
       <div class="tx-item">
         <div class="tx-left">
           <div class="tx-badge-out"><i class="fas fa-box-open"></i></div>
-          <div>
-            <div class="tx-name">Belanja Bahan Baku</div>
-            <div class="tx-meta">Kemarin • Stok</div>
-          </div>
+          <div class="tx-name">Bahan Baku</div>
         </div>
         <div class="tx-minus">-Rp 620.000</div>
-      </div>
-      <div class="tx-item">
-        <div class="tx-left">
-          <div class="tx-badge-in"><i class="fas fa-utensils"></i></div>
-          <div>
-            <div class="tx-name">Pesanan Katering</div>
-            <div class="tx-meta">25 Nov • Transfer</div>
-          </div>
-        </div>
-        <div class="tx-plus">+Rp 2.800.000</div>
       </div>
     </div>
   </div>
 
-  <!-- FOOTER NAVBAR 5 MENU KEUANGAN -->
+  <!-- FOOTER NAVBAR 5 MENU -->
   <nav class="app-bottom-nav" aria-label="Menu Keuangan">
     <button type="button" class="bnav-btn nav-ringkasan active" data-menu="Ringkasan">
       <i class="fas fa-chart-pie"></i>
@@ -732,7 +785,6 @@
       <div class="sub-modal-icon"><i class="fas fa-crown"></i></div>
       <span id="subMenuBadge" class="sub-modal-menu">Ringkasan</span>
       <div id="subModalTitle" class="sub-modal-title">Berlangganan Sitenexs Finance</div>
-      <div class="sub-modal-desc">Aktifkan paket untuk menggunakan fitur pencatatan &amp; laporan usaha.</div>
       <div class="sub-modal-price">
         <div class="sub-price-main">Mulai Rp 49.000/bln</div>
       </div>
