@@ -621,6 +621,7 @@
             font-weight: 700;
             color: var(--text-main);
             background-color: #ffffff;
+            flex-shrink: 0;
         }
 
         .phone-iframe {
@@ -629,11 +630,8 @@
             height: 100%;
             border: none;
             background-color: #ffffff;
-            pointer-events: none;
-        }
-
-        .phone-frame.front .phone-iframe {
             pointer-events: auto;
+            touch-action: pan-y;
         }
 
         .phone-homebar {
