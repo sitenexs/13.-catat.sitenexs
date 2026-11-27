@@ -515,11 +515,12 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Saat ada gestur user: menghadap lurus ke arah user dengan lembut */
+        /* Animasi hover & front: langsung menghadap ke depan dengan lembut */
+        .phone-frame:hover,
         .phone-frame.front {
-            transform: translate3d(0px, -4px, 18px) rotateY(0deg) rotateX(0deg) scale(1.02);
+            transform: translate3d(0px, -6px, 22px) rotateY(0deg) rotateX(0deg) scale(1.03);
             border-color: #2563eb;
-            box-shadow: 0 24px 48px -12px rgba(37, 99, 235, 0.2),
+            box-shadow: 0 26px 52px -12px rgba(37, 99, 235, 0.24),
                         0 0 0 1px #3b82f6;
         }
 
@@ -547,10 +548,11 @@
             animation-play-state: paused;
         }
 
+        .phone-frame:hover ~ .phone-floor-shadow,
         .phone-frame.front ~ .phone-floor-shadow {
             width: 236px;
-            transform: scale(1.04);
-            opacity: 0.45;
+            transform: scale(1.05);
+            opacity: 0.46;
         }
 
         .phone-notch {
@@ -608,6 +610,7 @@
             z-index: 11;
         }
 
+        .phone-frame:hover .phone-glare,
         .phone-frame.front .phone-glare {
             transform: translateX(115%);
         }
@@ -1028,7 +1031,7 @@
             <div class="phone-stage reveal">
                 <div class="phone-wrapper">
                     <div id="phoneBob" class="phone-float-bob">
-                        <div id="phoneMockup" class="phone-frame" role="button" tabindex="0" aria-label="Sentuh untuk menghadapkan HP ke arah Anda">
+                        <div id="phoneMockup" class="phone-frame" role="button" tabindex="0" aria-label="Arahkan kursor atau sentuh untuk menghadapkan HP ke depan">
                             <div class="phone-notch">
                                 <span class="phone-speaker"></span>
                                 <span class="phone-camera"></span>
@@ -1051,7 +1054,7 @@
                     <div id="phoneShadow" class="phone-floor-shadow"></div>
                 </div>
                 <span id="phoneHint" class="phone-hint">
-                    <i class="fas fa-hand-pointer"></i> Sentuh HP untuk melihat jelas
+                    <i class="fas fa-hand-pointer"></i> Sentuh atau arahkan kursor ke HP
                 </span>
             </div>
         </div>
@@ -1133,7 +1136,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Gestur user: arahkan HP menghadap ke user secara lembut
+            // Hover & sentuh: arahkan HP menghadap ke depan secara lembut
             const phoneMockup = document.getElementById('phoneMockup');
             const phoneBob = document.getElementById('phoneBob');
             const phoneShadow = document.getElementById('phoneShadow');
@@ -1148,13 +1151,21 @@
                     phoneHint.classList.toggle('active-hint', isFront);
                     phoneHint.innerHTML = isFront
                         ? '<i class="fas fa-check-circle"></i> Menghadap Anda • Ketuk luar untuk kembali'
-                        : '<i class="fas fa-hand-pointer"></i> Sentuh HP untuk melihat jelas';
+                        : '<i class="fas fa-hand-pointer"></i> Sentuh atau arahkan kursor ke HP';
                 }
             }
 
             if (phoneMockup) {
                 let touchStartX = 0;
                 let touchStartY = 0;
+
+                phoneMockup.addEventListener('mouseenter', () => {
+                    setFrontView(true);
+                });
+
+                phoneMockup.addEventListener('mouseleave', () => {
+                    setFrontView(false);
+                });
 
                 phoneMockup.addEventListener('touchstart', (e) => {
                     if (e.touches && e.touches.length > 0) {
