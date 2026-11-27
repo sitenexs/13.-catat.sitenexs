@@ -62,7 +62,6 @@
     font-size: 8.5px;
   }
   .app-title { font-weight: 800; font-size: 9.8px; color: #0f172a; letter-spacing: -0.02em; }
-  .app-sub { font-size: 7px; color: #64748b; font-weight: 600; }
   .period-pill {
     background: #eff6ff;
     border: 1px solid #bfdbfe;
@@ -71,15 +70,6 @@
     font-size: 7.2px;
     padding: 2px 6px;
     border-radius: 99px;
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-  }
-  .live-dot {
-    width: 4.5px;
-    height: 4.5px;
-    border-radius: 50%;
-    background: #10b981;
   }
 
   /* KARTU LABA BERSIH CERAH */
@@ -99,7 +89,6 @@
   .profit-label { font-size: 7.5px; color: #dbeafe; font-weight: 600; }
   .margin-badge {
     background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.25);
     color: #ffffff;
     font-size: 6.8px;
     font-weight: 700;
@@ -177,7 +166,6 @@
   }
   .stat-in { color: #059669; font-weight: 800; font-size: 9px; }
   .stat-out { color: #dc2626; font-weight: 800; font-size: 9px; }
-  .stat-sub-in, .stat-sub-out { font-size: 6.8px; color: #64748b; font-weight: 600; margin-top: 1px; }
 
   /* LINE CHART HALUS & TIPIS */
   .card-panel {
@@ -272,21 +260,14 @@
     border-radius: 50%;
     background: #ffffff;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
   }
   .donut-pct {
-    font-size: 7.8px;
+    font-size: 8px;
     font-weight: 800;
     color: #0f172a;
     line-height: 1;
-  }
-  .donut-tag {
-    font-size: 5.8px;
-    font-weight: 700;
-    color: #64748b;
-    margin-top: 1px;
   }
   .donut-list {
     width: 100%;
@@ -327,7 +308,6 @@
     animation: slideIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
   }
   .section-lbl { font-size: 8.2px; font-weight: 800; color: #0f172a; }
-  .section-sub { font-size: 7px; color: #2563eb; font-weight: 700; }
   .tx-list {
     display: flex;
     flex-direction: column;
@@ -343,6 +323,9 @@
     align-items: center;
     animation: slideIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+  .tx-item:nth-child(1) { animation-delay: 0.36s; }
+  .tx-item:nth-child(2) { animation-delay: 0.42s; }
+  .tx-item:nth-child(3) { animation-delay: 0.48s; }
   .tx-left { display: flex; align-items: center; gap: 5.5px; }
   .tx-badge-in, .tx-badge-out {
     width: 19px;
@@ -445,7 +428,6 @@
     position: fixed;
     inset: 0;
     background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(2px);
     z-index: 80;
     align-items: center;
     justify-content: center;
@@ -456,31 +438,25 @@
   }
   .sub-modal-card {
     width: 100%;
-    max-width: 220px;
+    max-width: 215px;
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
     border-radius: 13px;
-    padding: 12px 11px;
+    padding: 11px 10px;
     text-align: center;
     animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .sub-modal-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
     background: #eff6ff;
     color: #2563eb;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
-    margin: 0 auto 6px auto;
-  }
-  .sub-modal-title {
-    font-size: 9.8px;
-    font-weight: 800;
-    color: #0f172a;
-    margin-bottom: 2px;
+    font-size: 11.5px;
+    margin: 0 auto 5px auto;
   }
   .sub-modal-menu {
     display: inline-block;
@@ -490,35 +466,36 @@
     background: #eff6ff;
     padding: 1.5px 6px;
     border-radius: 99px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
+  }
+  .sub-modal-title {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
   }
   .sub-modal-desc {
-    font-size: 7.4px;
+    font-size: 7.2px;
     color: #64748b;
-    line-height: 1.4;
-    margin-bottom: 8px;
+    line-height: 1.35;
+    margin-bottom: 7px;
   }
   .sub-modal-price {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     padding: 5px 6px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
   .sub-price-main {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     color: #0f172a;
-  }
-  .sub-price-sub {
-    font-size: 6.6px;
-    color: #059669;
-    font-weight: 700;
   }
   .sub-modal-actions {
     display: flex;
     flex-direction: column;
-    gap: 4.5px;
+    gap: 4px;
   }
   .sub-btn-wa {
     display: inline-flex;
@@ -530,7 +507,7 @@
     border-radius: 7px;
     background: #2563eb;
     color: #ffffff;
-    font-size: 7.6px;
+    font-size: 7.4px;
     font-weight: 800;
     text-decoration: none;
     border: none;
@@ -542,7 +519,7 @@
     border-radius: 7px;
     background: #f1f5f9;
     color: #475569;
-    font-size: 7.2px;
+    font-size: 7px;
     font-weight: 700;
     border: 1px solid #e2e8f0;
     cursor: pointer;
@@ -550,22 +527,19 @@
 </style>
 </head>
 <body>
-  <!-- BAGIAN ATAS TETAP (TIDAK IKUT TER-SCROLL) -->
+  <!-- BAGIAN ATAS TETAP -->
   <div class="sticky-top-section">
     <div class="top-bar">
       <div class="brand-wrap">
         <div class="brand-badge"><i class="fas fa-wallet"></i></div>
-        <div>
-          <div class="app-title">Laporan Keuangan</div>
-          <div class="app-sub">Kopi &amp; Bakery Nusantara</div>
-        </div>
+        <div class="app-title">Laporan Keuangan</div>
       </div>
-      <span class="period-pill"><span class="live-dot"></span> Nov 2026</span>
+      <span class="period-pill">Nov 2026</span>
     </div>
 
     <div class="profit-card">
       <div class="profit-top">
-        <div class="profit-label">Laba Bersih Bulan Ini</div>
+        <div class="profit-label">Laba Bersih</div>
         <span class="margin-badge">Margin 39,6%</span>
       </div>
       <div class="profit-val">Rp 8.450.000</div>
@@ -585,7 +559,6 @@
           <span class="stat-pill-in"><i class="fas fa-arrow-down"></i></span>
         </div>
         <div class="stat-in">+Rp 21.300.000</div>
-        <div class="stat-sub-in">Kasir &amp; pesanan</div>
       </div>
       <div class="stat-box">
         <div class="stat-head">
@@ -593,20 +566,19 @@
           <span class="stat-pill-out"><i class="fas fa-arrow-up"></i></span>
         </div>
         <div class="stat-out">-Rp 12.850.000</div>
-        <div class="stat-sub-out">Stok &amp; operasional</div>
       </div>
     </div>
 
     <!-- GRAFIK LINE HALUS & TIPIS -->
     <div class="card-panel">
       <div class="panel-head">
-        <span class="panel-title">Grafik Arus Kas</span>
+        <span class="panel-title">Arus Kas</span>
         <div class="chart-legend">
           <span><i class="dot-in"></i>Masuk</span>
           <span><i class="dot-out"></i>Keluar</span>
         </div>
       </div>
-      <svg class="line-svg" viewBox="0 0 220 56" aria-label="Grafik Garis Arus Kas">
+      <svg class="line-svg" viewBox="0 0 220 56" aria-label="Grafik Arus Kas">
         <defs>
           <linearGradient id="softAreaIn" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.14" />
@@ -647,7 +619,6 @@
           <div class="donut-ring donut-in">
             <div class="donut-hole">
               <span class="donut-pct">65%</span>
-              <span class="donut-tag">Kasir</span>
             </div>
           </div>
         </div>
@@ -673,7 +644,6 @@
           <div class="donut-ring donut-out">
             <div class="donut-hole">
               <span class="donut-pct">58%</span>
-              <span class="donut-tag">Bahan</span>
             </div>
           </div>
         </div>
@@ -697,15 +667,14 @@
     <!-- TRANSAKSI TERAKHIR -->
     <div class="section-head">
       <div class="section-lbl">Transaksi Terakhir</div>
-      <span class="section-sub">Hari ini</span>
     </div>
     <div class="tx-list">
       <div class="tx-item">
         <div class="tx-left">
           <div class="tx-badge-in"><i class="fas fa-cash-register"></i></div>
           <div>
-            <div class="tx-name">Penjualan Kasir Harian</div>
-            <div class="tx-meta">Hari ini • Tunai &amp; QRIS</div>
+            <div class="tx-name">Penjualan Kasir</div>
+            <div class="tx-meta">Hari ini • QRIS</div>
           </div>
         </div>
         <div class="tx-plus">+Rp 1.450.000</div>
@@ -715,7 +684,7 @@
           <div class="tx-badge-out"><i class="fas fa-box-open"></i></div>
           <div>
             <div class="tx-name">Belanja Bahan Baku</div>
-            <div class="tx-meta">Kemarin • Stok Harian</div>
+            <div class="tx-meta">Kemarin • Stok</div>
           </div>
         </div>
         <div class="tx-minus">-Rp 620.000</div>
@@ -725,7 +694,7 @@
           <div class="tx-badge-in"><i class="fas fa-utensils"></i></div>
           <div>
             <div class="tx-name">Pesanan Katering</div>
-            <div class="tx-meta">25 Nov • Transfer Bank</div>
+            <div class="tx-meta">25 Nov • Transfer</div>
           </div>
         </div>
         <div class="tx-plus">+Rp 2.800.000</div>
@@ -734,7 +703,7 @@
   </div>
 
   <!-- FOOTER NAVBAR 5 MENU KEUANGAN -->
-  <nav class="app-bottom-nav" aria-label="Menu Aplikasi Keuangan">
+  <nav class="app-bottom-nav" aria-label="Menu Keuangan">
     <button type="button" class="bnav-btn nav-ringkasan active" data-menu="Ringkasan">
       <i class="fas fa-chart-pie"></i>
       <span>Ringkasan</span>
@@ -743,7 +712,7 @@
       <i class="fas fa-clock-rotate-left"></i>
       <span>Riwayat</span>
     </button>
-    <div class="bnav-add-wrap" role="button" tabindex="0" aria-label="Catat Transaksi" data-menu="Catat">
+    <div class="bnav-add-wrap" role="button" tabindex="0" aria-label="Catat" data-menu="Catat">
       <div class="bnav-add-circle"><i class="fas fa-plus"></i></div>
       <span class="bnav-add-label">Catat</span>
     </div>
@@ -761,16 +730,15 @@
   <div id="subModal" class="sub-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
     <div class="sub-modal-card">
       <div class="sub-modal-icon"><i class="fas fa-crown"></i></div>
-      <span id="subMenuBadge" class="sub-modal-menu">Menu: Ringkasan</span>
-      <div id="subModalTitle" class="sub-modal-title">Aktifkan Sitenexs Finance</div>
-      <div class="sub-modal-desc">Berlangganan paket usaha untuk mengakses fitur lengkap &amp; pencatatan real-time.</div>
+      <span id="subMenuBadge" class="sub-modal-menu">Ringkasan</span>
+      <div id="subModalTitle" class="sub-modal-title">Berlangganan Sitenexs Finance</div>
+      <div class="sub-modal-desc">Aktifkan paket untuk menggunakan fitur pencatatan &amp; laporan usaha.</div>
       <div class="sub-modal-price">
         <div class="sub-price-main">Mulai Rp 49.000/bln</div>
-        <div class="sub-price-sub">Promo Growth Rp 99.000/bln</div>
       </div>
       <div class="sub-modal-actions">
         <a id="subWaLink" href="https://wa.me/6285177137899?text=Halo%20Sitenexs,%20saya%20ingin%20berlangganan%20Sitenexs%20Finance." target="_blank" rel="noopener noreferrer" class="sub-btn-wa">
-          <i class="fab fa-whatsapp"></i> Berlangganan Sekarang
+          <i class="fab fa-whatsapp"></i> Berlangganan
         </a>
         <button type="button" id="subCloseBtn" class="sub-btn-close">Tutup</button>
       </div>
@@ -788,10 +756,10 @@
 
       function openSubscribePopup(menuName) {
         if (menuBadge) {
-          menuBadge.textContent = 'Fitur ' + menuName;
+          menuBadge.textContent = menuName;
         }
         if (waLink) {
-          const msg = encodeURIComponent('Halo Sitenexs, saya ingin berlangganan Sitenexs Finance untuk akses fitur ' + menuName + '.');
+          const msg = encodeURIComponent('Halo Sitenexs, saya ingin berlangganan Sitenexs Finance (' + menuName + ').');
           waLink.href = 'https://wa.me/6285177137899?text=' + msg;
         }
         if (modal) {
@@ -816,12 +784,12 @@
 
       if (addWrap) {
         addWrap.addEventListener('click', () => {
-          openSubscribePopup('Catat Transaksi');
+          openSubscribePopup('Catat');
         });
         addWrap.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openSubscribePopup('Catat Transaksi');
+            openSubscribePopup('Catat');
           }
         });
       }
