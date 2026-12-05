@@ -855,6 +855,12 @@
             transition: border-color 0.2s ease;
         }
 
+        .field-input:disabled, .field-input[readonly] {
+            background-color: #f1f5f9;
+            color: #475569;
+            cursor: not-allowed;
+        }
+
         .field-input:focus, .field-select:focus {
             border-color: var(--emerald-600);
             background: #fff;
@@ -1429,34 +1435,41 @@
             </div>
 
             <div style="padding:16px; display:flex; flex-direction:column; gap:12px;">
-                <div style="display:flex; flex-direction:column; gap:3px;">
-                    <span class="field-label">Status Akun Login</span>
-                    <div id="profileLoginStatus" style="font-weight:700; color:var(--emerald-700); font-size:12px;">Memeriksa sesi...</div>
+                <!-- User Profile Header Card inside modal -->
+                <div style="display:flex; align-items:center; gap:12px; background:var(--bg-subtle); border:1px solid var(--border-color); padding:12px; border-radius:var(--radius);">
+                    <div id="profileAvatarIcon" style="width:40px; height:40px; border-radius:50%; background:var(--emerald-600); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; flex-shrink:0;">U</div>
+                    <div style="min-width:0; flex:1;">
+                        <div id="profileModalTitleName" style="font-size:13.5px; font-weight:800; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Usaha UMKM</div>
+                        <div id="profileLoginStatus" style="font-size:11px; font-weight:700; color:var(--emerald-700); margin-top:1px;">Memeriksa sesi...</div>
+                    </div>
                 </div>
 
                 <div class="field-group">
                     <label class="field-label">Email Akun</label>
-                    <input type="text" id="profileEmail" class="field-input" readonly value="-">
+                    <input type="text" id="profileEmail" class="field-input" disabled value="-">
                 </div>
 
                 <div class="field-group">
                     <label class="field-label">Nama Bisnis / Usaha</label>
-                    <input type="text" id="profileBizName" class="field-input" value="" placeholder="Nama Usaha Anda">
+                    <input type="text" id="profileBizName" class="field-input" disabled value="" placeholder="Nama Usaha Anda">
                 </div>
 
                 <div class="field-group">
-                    <label class="field-label">Nomor WhatsApp Terverifikasi</label>
+                    <label class="field-label">Nomor WhatsApp / Status</label>
                     <div style="display:flex; gap:6px; align-items:center;">
-                        <input type="text" id="profileWa" class="field-input font-mono" readonly value="Belum diverifikasi">
-                        <span id="profileWaBadge" style="background:var(--emerald-50); color:var(--emerald-900); border:1px solid #a7f3d0; padding:7px 10px; border-radius:var(--radius); font-size:11px; font-weight:800; white-space:nowrap;">✓ Terverifikasi</span>
+                        <input type="text" id="profileWa" class="field-input font-mono" disabled value="Belum diverifikasi">
+                        <span id="profileWaBadge" style="background:var(--emerald-50); color:var(--emerald-900); border:1px solid #a7f3d0; padding:7px 10px; border-radius:var(--radius); font-size:11px; font-weight:800; white-space:nowrap;">✓ Aktif</span>
                     </div>
                 </div>
 
-                <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border-color);">
-                    <button type="button" id="btnLogout" class="btn-icon-outline hidden" onclick="handleLogout()" style="color:var(--rose-700); border-color:#fecdd3; background:var(--rose-50);">Keluar Akun</button>
-                    <div style="display:flex; gap:6px; margin-left:auto;">
-                        <button type="button" class="btn-icon-outline" onclick="closeProfileModal()">Tutup</button>
-                        <button type="button" class="btn-save-primary" onclick="saveProfileChanges()">Simpan Perubahan</button>
+                <!-- Auth Actions Block -->
+                <div id="profileAuthActions" style="display:flex; flex-direction:column; gap:8px; padding-top:6px; border-top:1px solid var(--border-color);">
+                    <button type="button" id="btnLoginRegister" class="btn-save-primary hidden" style="width:100%; justify-content:center; padding:9px;" onclick="window.location.href='https://catat.sitenexs.com/register/'">
+                        Masuk / Daftar Akun
+                    </button>
+                    <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                        <button type="button" id="btnLogout" class="btn-icon-outline hidden" onclick="handleLogout()" style="color:var(--rose-700); border-color:#fecdd3; background:var(--rose-50);">Keluar Akun</button>
+                        <button type="button" class="btn-icon-outline" onclick="closeProfileModal()" style="margin-left:auto;">Tutup</button>
                     </div>
                 </div>
             </div>
@@ -1703,35 +1716,36 @@
 
         function openProfileModal() {
             document.getElementById('profileBizName').value = bizProfile.name || '';
+            document.getElementById('profileModalTitleName').textContent = bizProfile.name || 'Usaha UMKM';
             document.getElementById('profileEmail').value = currentUser ? currentUser.email : (bizProfile.userAccount || 'Belum masuk (Mode Lokal)');
-            document.getElementById('profileLoginStatus').textContent = currentUser ? '✓ Terhubung ke Cloud (Firebase)' : 'Mode Lokal (Belum Masuk)';
-            document.getElementById('profileLoginStatus').style.color = currentUser ? 'var(--emerald-700)' : 'var(--rose-700)';
+            
+            const statusEl = document.getElementById('profileLoginStatus');
+            const btnLoginReg = document.getElementById('btnLoginRegister');
+            const btnLogout = document.getElementById('btnLogout');
+            const avatarIcon = document.getElementById('profileAvatarIcon');
+
+            avatarIcon.textContent = (bizProfile.name || 'U').charAt(0).toUpperCase();
+
+            if (currentUser) {
+                statusEl.textContent = '✓ Terhubung ke Cloud (Akun Terverifikasi)';
+                statusEl.style.color = 'var(--emerald-700)';
+                btnLoginReg.classList.add('hidden');
+                btnLogout.classList.remove('hidden');
+            } else {
+                statusEl.textContent = 'Mode Lokal (Belum Masuk Akun)';
+                statusEl.style.color = 'var(--rose-700)';
+                btnLoginReg.classList.remove('hidden');
+                btnLogout.classList.add('hidden');
+            }
             
             const waField = document.getElementById('profileWa');
             waField.value = bizProfile.noTelepon && bizProfile.noTelepon !== '-' ? bizProfile.noTelepon : 'Belum diverifikasi';
             
-            document.getElementById('btnLogout').classList.toggle('hidden', !currentUser);
             document.getElementById('profileModal').classList.remove('hidden');
         }
 
         function closeProfileModal() {
             document.getElementById('profileModal').classList.add('hidden');
-        }
-
-        async function saveProfileChanges() {
-            const newBizName = document.getElementById('profileBizName').value.trim();
-            if (newBizName) {
-                bizProfile.name = newBizName;
-                localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
-                if (currentUser) {
-                    try {
-                        await window.setDoc(window.doc(window.firebaseDb, "users", currentUser.uid), { bizProfile }, { merge: true });
-                    } catch (e) {}
-                }
-                renderApp();
-                showToast('✓ Profil berhasil diperbarui');
-            }
-            closeProfileModal();
         }
 
         async function handleLogout() {
