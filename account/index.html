@@ -24,7 +24,7 @@
             --text-muted: #64748b;
             --border-color: #e2e8f0;
             --border-card: #94a3b8;
-            --radius: 8px;
+            --radius: 10px;
             --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.18);
         }
 
@@ -40,9 +40,9 @@
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-body);
             color: var(--text-main);
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.5;
-            padding: 20px 14px;
+            padding: 24px 14px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -51,7 +51,7 @@
 
         .auth-container {
             width: 100%;
-            max-width: 440px;
+            max-width: 460px;
             background: var(--bg-surface);
             border-radius: var(--radius);
             border: 2px solid var(--border-card);
@@ -62,14 +62,14 @@
         .card-dark-header {
             background: var(--bg-dark);
             color: #fff;
-            padding: 14px 18px;
+            padding: 16px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .card-header-title {
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 800;
         }
 
@@ -77,9 +77,9 @@
             background: rgba(255, 255, 255, 0.1);
             border: none;
             color: #cbd5e1;
-            padding: 5px 10px;
+            padding: 6px 12px;
             border-radius: var(--radius);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
@@ -88,16 +88,16 @@
         .btn-back:hover { background: rgba(255, 255, 255, 0.2); }
 
         .auth-body {
-            padding: 18px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 16px;
         }
 
         .mode-switch {
             display: flex;
             background: var(--bg-subtle);
-            padding: 2px;
+            padding: 3px;
             border-radius: var(--radius);
             border: 1px solid var(--border-color);
         }
@@ -107,9 +107,9 @@
             border: none;
             background: transparent;
             color: var(--text-muted);
-            font-size: 11px;
+            font-size: 12.5px;
             font-weight: 700;
-            padding: 7px;
+            padding: 9px;
             border-radius: var(--radius);
             cursor: pointer;
             transition: all 0.2s ease;
@@ -129,12 +129,12 @@
             justify-content: center;
             gap: 10px;
             width: 100%;
-            padding: 10px;
+            padding: 12px;
             border-radius: var(--radius);
             border: 1px solid var(--border-color);
             background: #ffffff;
             color: #334155;
-            font-size: 11.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.15s ease;
@@ -146,28 +146,27 @@
             align-items: center;
             text-align: center;
             color: var(--text-muted);
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
-            margin: 4px 0;
+            margin: 8px 0;
         }
         .auth-divider::before, .auth-divider::after {
             content: '';
             flex: 1;
             border-bottom: 1px solid var(--border-color);
         }
-        .auth-divider::before { margin-right: 8px; }
-        .auth-divider::after { margin-left: 8px; }
+        .auth-divider::before { margin-right: 10px; }
+        .auth-divider::after { margin-left: 10px; }
 
         .user-status-card {
             background: var(--emerald-50);
             border: 1px solid #a7f3d0;
             border-radius: var(--radius);
-            padding: 12px;
+            padding: 16px;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 11.5px;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 13px;
             color: var(--emerald-900);
             font-weight: 700;
         }
@@ -175,28 +174,29 @@
         .field-group {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
         }
 
         .field-label {
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 800;
             color: var(--text-muted);
             text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
 
         .field-input {
             width: 100%;
-            padding: 9px 10px;
+            padding: 11px 12px;
             border-radius: var(--radius);
             border: 1px solid var(--border-color);
             background: var(--bg-subtle);
             font-family: inherit;
-            font-size: 11.5px;
+            font-size: 13.5px;
             font-weight: 600;
             color: var(--text-main);
             outline: none;
-            transition: border-color 0.2s ease;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
         .field-input:focus { border-color: var(--emerald-600); background: #fff; }
@@ -207,11 +207,11 @@
             align-items: center;
         }
 
-        .password-wrapper input { padding-right: 36px; }
+        .password-wrapper input { padding-right: 40px; }
 
         .btn-toggle-pass {
             position: absolute;
-            right: 8px;
+            right: 10px;
             background: transparent;
             border: none;
             cursor: pointer;
@@ -226,30 +226,33 @@
             color: #022c22;
             border: none;
             border-radius: var(--radius);
-            padding: 10px 14px;
-            font-size: 11.5px;
+            padding: 12px 16px;
+            font-size: 13px;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            transition: filter 0.15s ease;
+            gap: 6px;
+            transition: filter 0.15s ease, transform 0.1s ease;
         }
         .btn-save-primary:hover { filter: brightness(1.05); }
+        .btn-save-primary:active { transform: scale(0.98); }
 
         .btn-icon-outline {
             display: inline-flex;
             align-items: center;
-            padding: 8px 12px;
+            padding: 9px 14px;
             border-radius: var(--radius);
             border: 1px solid var(--border-color);
             background: var(--bg-surface);
             color: var(--text-main);
-            font-size: 10.5px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
+            transition: background 0.15s ease;
         }
+        .btn-icon-outline:hover { background: var(--bg-subtle); }
 
         .toast-box {
             position: fixed;
@@ -259,9 +262,9 @@
             z-index: 70;
             background: var(--bg-dark);
             color: #fff;
-            padding: 9px 16px;
+            padding: 10px 18px;
             border-radius: var(--radius);
-            font-size: 11px;
+            font-size: 12.5px;
             font-weight: 700;
             box-shadow: var(--shadow-lg);
             white-space: nowrap;
@@ -277,106 +280,107 @@
         </div>
 
         <div class="auth-body">
-            <!-- Status Login -->
+            <!-- TAMPILAN KETIKA SUDAH LOGIN (PROFIL) -->
             <div id="authSection">
                 <div id="loggedInUserBox" class="hidden user-status-card">
                     <div>
-                        <div style="font-size:9px; text-transform:uppercase; color:var(--emerald-700);">Masuk Sebagai:</div>
-                        <div id="loggedUserName" style="font-weight:800; font-size:12px;">-</div>
-                        <div id="loggedUserBiz" style="font-size:10.5px; color:#064e3b; margin-top:2px;">-</div>
+                        <div style="font-size:10px; text-transform:uppercase; color:var(--emerald-700); letter-spacing:0.04em; margin-bottom:2px;">Status Akun: Aktif</div>
+                        <div id="loggedUserName" style="font-weight:800; font-size:14px; color:var(--emerald-950);">-</div>
+                        <div id="loggedUserBiz" style="font-size:12px; color:#064e3b; margin-top:3px;">-</div>
                     </div>
-                    <button type="button" onclick="logoutAccount()" style="background:#fff; border:1px solid #a7f3d0; padding:6px 10px; border-radius:var(--radius); font-size:10.5px; font-weight:700; color:var(--rose-700); cursor:pointer;">Keluar</button>
+                    <button type="button" onclick="logoutAccount()" style="background:#fff; border:1px solid #a7f3d0; padding:8px 14px; border-radius:var(--radius); font-size:12px; font-weight:800; color:var(--rose-700); cursor:pointer; align-self:flex-start;">Keluar Akun</button>
                 </div>
             </div>
 
-            <!-- Formulir Auth -->
+            <!-- TAMPILAN FORMULIR (LOGIN / DAFTAR) -->
             <div id="authFormsContainer">
-                <div class="mode-switch" style="margin-bottom: 12px;">
+                <div class="mode-switch" style="margin-bottom: 16px;">
                     <button type="button" id="tabLoginBtn" class="mode-btn active" onclick="switchAuthTab('login')">Masuk</button>
                     <button type="button" id="tabRegisterBtn" class="mode-btn" onclick="switchAuthTab('register')">Daftar Akun Baru</button>
                 </div>
 
-                <div style="margin-bottom: 12px;" id="googleAuthSection">
+                <!-- Bagian Tombol Google (Hanya tampil di Tab Login atau secara umum) -->
+                <div style="margin-bottom: 14px;" id="googleAuthSection">
                     <button type="button" class="btn-google-auth" onclick="loginWithGoogle()">
-                        <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.19v3.15C3.17 21.36 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.19C.43 8.1 0 9.99 0 12s.43 3.9 1.19 5.42l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.17 2.64 1.19 6.58l4.09 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.19v3.15C3.17 21.36 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.19C.43 8.1 0 9.99 0 12s.43 3.9 1.19 5.42l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.17 2.64 1.19 6.58l4.09 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
                         <span>Masuk dengan Akun Google</span>
                     </button>
-                    <div class="auth-divider">ATAU FORM MANUAL</div>
+                    <div class="auth-divider">ATAU GUNAKAN FORM MANUAL</div>
                 </div>
 
-                <!-- FORM LOGIN -->
-                <form id="formLogin" onsubmit="handleEmailLogin(event)" style="display:flex; flex-direction:column; gap:10px;">
+                <!-- 1. FORM LOGIN -->
+                <form id="formLogin" onsubmit="handleEmailLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
                     <div class="field-group">
                         <label class="field-label">Email</label>
-                        <input type="email" id="loginEmail" class="field-input" required placeholder="email kamu...">
+                        <input type="email" id="loginEmail" class="field-input" required placeholder="nama@email.com">
                     </div>
                     <div class="field-group">
                         <label class="field-label">Password</label>
                         <div class="password-wrapper">
-                            <input type="password" id="loginPass" class="field-input" required placeholder="password kamu...">
+                            <input type="password" id="loginPass" class="field-input" required placeholder="••••••••">
                             <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginPass', this)">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                             </button>
                         </div>
                     </div>
-                    <button type="submit" class="btn-save-primary" style="margin-top: 4px;">Masuk Sekarang</button>
+                    <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Masuk Sekarang</button>
                 </form>
 
-                <!-- FORM DAFTAR (Juga dipakai untuk melengkapi data Google jika belum terdaftar) -->
-                <form id="formRegister" class="hidden" onsubmit="handleEmailRegister(event)" style="display:flex; flex-direction:column; gap:10px;">
-                    <div id="registerNoticeBox" style="font-size:11px; font-weight:700; color:var(--emerald-900); background:var(--emerald-50); padding:8px; border-radius:var(--radius); border:1px solid #a7f3d0;" class="hidden">
-                        Email Google Anda belum terdaftar. Silakan lengkapi data usaha untuk melanjutkan pendaftaran.
+                <!-- 2. FORM DAFTAR AKUN BARU -->
+                <form id="formRegister" class="hidden" onsubmit="handleEmailRegister(event)" style="display:flex; flex-direction:column; gap:12px;">
+                    <div id="registerNoticeBox" style="font-size:12px; font-weight:700; color:var(--emerald-900); background:var(--emerald-50); padding:10px; border-radius:var(--radius); border:1px solid #a7f3d0;" class="hidden">
+                        Email Google Anda belum terdaftar di sistem. Silakan lengkapi data usaha di bawah ini untuk menyelesaikan pendaftaran.
                     </div>
                     <div class="field-group">
                         <label class="field-label">Nama Lengkap (Username)</label>
-                        <input type="text" id="regName" class="field-input" required placeholder="Nama kamu...">
+                        <input type="text" id="regName" class="field-input" required placeholder="Nama lengkap Anda...">
                     </div>
                     <div class="field-group">
                         <label class="field-label">Nama Bisnis / Usaha</label>
-                        <input type="text" id="regBizName" class="field-input" required placeholder="Nama bisnis kamu...">
+                        <input type="text" id="regBizName" class="field-input" required placeholder="Contoh: Toko Berkah Jaya">
                     </div>
                     <div class="field-group">
-                        <label class="field-label">Telepon / WhatsApp</label>
-                        <div style="display: flex; gap: 6px;">
+                        <label class="field-label">Nomor Telepon / WhatsApp</label>
+                        <div style="display: flex; gap: 8px;">
                             <input type="tel" id="regPhone" class="field-input font-mono" style="flex:1;" required placeholder="081234567890">
                             <button type="button" id="btnVerifyWa" class="btn-icon-outline" onclick="verifyWhatsAppNumber()" style="background:var(--emerald-50); color:var(--emerald-900); border-color:#a7f3d0; white-space:nowrap;">Verifikasi WA</button>
                         </div>
                     </div>
                     <div class="field-group">
                         <label class="field-label">Email</label>
-                        <input type="email" id="regEmail" class="field-input" required placeholder="email kamu...">
+                        <input type="email" id="regEmail" class="field-input" required placeholder="nama@email.com">
                     </div>
                     <div class="field-group" id="regPasswordGroup">
                         <label class="field-label">Password</label>
                         <div class="password-wrapper">
-                            <input type="password" id="regPass" class="field-input" required placeholder="buat password...">
+                            <input type="password" id="regPass" class="field-input" required placeholder="Buat password aman...">
                             <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regPass', this)">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                             </button>
                         </div>
                     </div>
-                    <button type="submit" class="btn-save-primary" style="margin-top: 4px;">Daftar & Simpan</button>
+                    <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Daftar Akun Baru</button>
                 </form>
             </div>
 
-            <!-- Form Edit Profil (Muncul saat Login) -->
-            <form id="formEditProfile" class="hidden" onsubmit="saveBusinessProfile(event)" style="display:flex; flex-direction:column; gap:10px;">
+            <!-- 3. FORM PROFIL BISNIS (Muncul saat sudah masuk) -->
+            <form id="formEditProfile" class="hidden" onsubmit="saveBusinessProfile(event)" style="display:flex; flex-direction:column; gap:12px;">
                 <hr style="border:none; border-top:1px solid var(--border-color);">
-                <div style="font-size: 11px; font-weight: 800; color: var(--text-main);">Pengaturan Profil Bisnis</div>
+                <div style="font-size: 12.5px; font-weight: 800; color: var(--text-main);">Pengaturan Profil Bisnis</div>
                 <div class="field-group">
                     <label class="field-label">Nama Usaha</label>
-                    <input type="text" id="inputBizName" class="field-input" required placeholder="Nama bisnis...">
+                    <input type="text" id="inputBizName" class="field-input" required placeholder="Nama usaha...">
                 </div>
                 <div class="field-group">
                     <label class="field-label">Bidang Usaha</label>
-                    <input type="text" id="inputBizType" class="field-input" placeholder="Bidang usaha...">
+                    <input type="text" id="inputBizType" class="field-input" placeholder="Contoh: Kuliner / Retail / Jasa">
                 </div>
                 <div class="field-group">
                     <label class="field-label">Pemilik & Kontak</label>
-                    <input type="text" id="inputBizOwner" class="field-input" placeholder="Nama pemilik...">
+                    <input type="text" id="inputBizOwner" class="field-input" placeholder="Nama pemilik & nomor HP...">
                 </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; padding-top:4px;">
-                    <button type="button" onclick="resetDemoData()" style="background:none; border:none; color:var(--rose-700); font-size:10.5px; font-weight:700; cursor:pointer;">Kosongkan Data</button>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px;">
+                    <button type="button" onclick="resetDemoData()" style="background:none; border:none; color:var(--rose-700); font-size:11.5px; font-weight:700; cursor:pointer;">Atur Ulang Data</button>
                     <button type="submit" class="btn-save-primary">Simpan Profil</button>
                 </div>
             </form>
@@ -419,7 +423,7 @@
     <script>
         const STORAGE_BIZ_KEY = 'artha_umkm_purecss_biz_v9';
         let currentUser = null;
-        let pendingGoogleUser = null; // Menyimpan data user Google yang belum terdaftar di database
+        let pendingGoogleUser = null; 
         let isWaVerified = false;
         let bizProfile = {
             name: 'Usaha UMKM',
@@ -438,7 +442,7 @@
 
         function switchAuthTab(tab) {
             const isLogin = tab === 'login';
-            pendingGoogleUser = null; // Reset pending state jika pindah tab manual
+            pendingGoogleUser =- null; 
             document.getElementById('registerNoticeBox').classList.add('hidden');
             document.getElementById('regEmail').readOnly = false;
             document.getElementById('regPasswordGroup').classList.remove('hidden');
@@ -465,7 +469,7 @@
                 return;
             }
             const btn = document.getElementById('btnVerifyWa');
-            btn.textContent = 'Mengirim...';
+            btn.textContent = 'Memverifikasi...';
             setTimeout(() => {
                 isWaVerified = true;
                 btn.textContent = '✓ Terverifikasi';
@@ -485,8 +489,8 @@
                 authFormsContainer.classList.add('hidden');
                 formEditProfile.classList.remove('hidden');
                 document.getElementById('loggedUserName').textContent = bizProfile.owner.split('—')[0].trim() || currentUser.email;
-                document.getElementById('loggedUserBiz').textContent = `${bizProfile.name} (${bizProfile.type})`;
-                document.getElementById('modalTitleLabel').textContent = 'Kelola Profil & Akun';
+                document.getElementById('loggedUserBiz').textContent = `${bizProfile.name} — ${bizProfile.type}`;
+                document.getElementById('modalTitleLabel').textContent = 'Profil & Pengaturan Akun';
                 
                 document.getElementById('inputBizName').value = bizProfile.name;
                 document.getElementById('inputBizType').value = bizProfile.type;
@@ -505,24 +509,23 @@
                 const result = await window.signInWithPopup(window.firebaseAuth, provider);
                 const user = result.user;
 
-                // Cek apakah data profil user sudah ada di Firestore
+                // Cek apakah data profil user sudah terdaftar di Firestore
                 const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
                 const userDocSnap = await window.getDoc(userDocRef);
 
                 if (!userDocSnap.exists()) {
-                    // Jika BELUM terdaftar di database, arahkan ke form pendaftaran & batalkan auto-login ke halaman utama
+                    // Jika BELUM terdaftar, tahan dan arahkan ke form pendaftaran
                     pendingGoogleUser = user;
                     switchAuthTab('register');
                     document.getElementById('registerNoticeBox').classList.remove('hidden');
                     document.getElementById('regName').value = user.displayName || '';
                     document.getElementById('regEmail').value = user.email || '';
                     document.getElementById('regEmail').readOnly = true;
-                    // Sembunyikan field password karena login via Google
                     document.getElementById('regPasswordGroup').classList.add('hidden');
                     document.getElementById('regPass').required = false;
-                    showToast('Email belum terdaftar. Silakan lengkapi data.');
+                    showToast('Akun belum terdaftar. Silakan lengkapi data.');
                 } else {
-                    // Jika sudah terdaftar, ambil profil dan masuk ke aplikasi
+                    // Jika sudah terdaftar, masuk ke aplikasi
                     const data = userDocSnap.data();
                     if (data.bizProfile) bizProfile = { ...bizProfile, ...data.bizProfile };
                     showToast('✓ Berhasil masuk dengan Google');
@@ -542,7 +545,7 @@
                 showToast('✓ Berhasil masuk');
                 setTimeout(() => window.location.href = 'index.html', 1000);
             } catch (err) {
-                showToast('Login gagal: ' + err.message);
+                showToast('Login gagal: Periksa kembali email dan password');
             }
         }
 
@@ -562,7 +565,6 @@
             try {
                 let user = pendingGoogleUser;
                 if (!user) {
-                    // Pendaftaran manual dengan email & password baru
                     const res = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
                     user = res.user;
                 }
@@ -598,14 +600,14 @@
                     bizProfile
                 }, { merge: true });
             }
-            showToast('✓ Profil disimpan');
+            showToast('✓ Profil berhasil disimpan');
         }
 
         async function logoutAccount() {
             try {
                 await window.signOut(window.firebaseAuth);
                 pendingGoogleUser = null;
-                showToast('Akun keluar');
+                showToast('Berhasil keluar akun');
             } catch (err) {
                 showToast('Gagal keluar');
             }
@@ -613,7 +615,7 @@
 
         function resetDemoData() {
             localStorage.removeItem(STORAGE_BIZ_KEY);
-            showToast('Data diatur ulang');
+            showToast('Data berhasil diatur ulang');
         }
 
         window.addEventListener('DOMContentLoaded', () => {
