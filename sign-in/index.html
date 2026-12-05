@@ -24,8 +24,8 @@
             --text-muted: #64748b;
             --border-color: #cbd5e1;
             --border-card: #334155;
-            --radius: 10px;
-            --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.35);
+            --radius: 12px;
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
 
         * {
@@ -41,78 +41,100 @@
             background: var(--bg-body);
             background-image: var(--bg-body-gradient);
             color: var(--text-main);
-            font-size: 14px;
+            font-size: 13.5px;
             line-height: 1.5;
-            padding: 24px 14px;
+            padding: 24px 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
         }
 
-        .auth-container {
-            width: 100%;
-            max-width: 460px;
-            background: var(--bg-surface);
-            border-radius: var(--radius);
-            border: 2px solid var(--border-card);
-            box-shadow: var(--shadow-lg);
-            overflow: hidden;
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
         }
 
-        .card-dark-header {
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Header Profil Modern */
+        .auth-header {
             background: var(--bg-dark);
             color: #fff;
-            padding: 18px 20px;
+            padding: 22px 24px 18px;
             display: flex;
             flex-direction: column;
             gap: 6px;
             border-bottom: 1px solid #334155;
+            text-align: center;
+            position: relative;
         }
 
-        .card-header-top {
+        .auth-logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--emerald-500), var(--emerald-900));
+            color: #fff;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            margin: 0 auto 6px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
         }
 
-        .card-header-title {
-            font-size: 16px;
+        .auth-title {
+            font-size: 18px;
             font-weight: 800;
+            letter-spacing: -0.01em;
         }
 
-        .card-header-subtitle {
+        .auth-subtitle {
             font-size: 11.5px;
             color: #94a3b8;
             font-weight: 500;
         }
 
-        .btn-back {
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
+        .btn-back-absolute {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             color: #cbd5e1;
-            padding: 6px 12px;
-            border-radius: var(--radius);
-            font-size: 12px;
-            font-weight: 700;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             text-decoration: none;
             transition: background 0.15s ease;
         }
-        .btn-back:hover { background: rgba(255, 255, 255, 0.2); }
+        .btn-back-absolute:hover { background: rgba(255, 255, 255, 0.18); }
 
+        /* Body Form */
         .auth-body {
-            padding: 22px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
         .mode-switch {
             display: flex;
             background: var(--bg-subtle);
             padding: 3px;
-            border-radius: var(--radius);
+            border-radius: 8px;
             border: 1px solid var(--border-color);
         }
 
@@ -121,10 +143,10 @@
             border: none;
             background: transparent;
             color: var(--text-muted);
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
-            padding: 10px;
-            border-radius: var(--radius);
+            padding: 8px;
+            border-radius: 6px;
             cursor: pointer;
             text-align: center;
             text-decoration: none;
@@ -135,6 +157,7 @@
         .mode-btn.active {
             background: var(--bg-dark);
             color: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
         }
 
         .btn-google-auth {
@@ -143,26 +166,27 @@
             justify-content: center;
             gap: 10px;
             width: 100%;
-            padding: 12px;
-            border-radius: var(--radius);
+            padding: 11px;
+            border-radius: 8px;
             border: 1px solid var(--border-color);
             background: #ffffff;
             color: #334155;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: background-color 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
-        .btn-google-auth:hover { background: #f8fafc; }
+        .btn-google-auth:hover { background: #f8fafc; border-color: #94a3b8; }
 
         .auth-divider {
             display: flex;
             align-items: center;
             text-align: center;
             color: var(--text-muted);
-            font-size: 11px;
-            font-weight: 700;
-            margin: 10px 0;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            margin: 6px 0;
         }
         .auth-divider::before, .auth-divider::after {
             content: '';
@@ -175,32 +199,36 @@
         .field-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .field-label {
-            font-size: 11.5px;
+            font-size: 10.5px;
             font-weight: 800;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.04em;
         }
 
         .field-input {
             width: 100%;
-            padding: 11px 12px;
-            border-radius: var(--radius);
+            padding: 10px 12px;
+            border-radius: 8px;
             border: 1px solid var(--border-color);
             background: var(--bg-subtle);
             font-family: inherit;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--text-main);
             outline: none;
-            transition: border-color 0.2s ease, background-color 0.2s ease;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .field-input:focus { border-color: var(--emerald-600); background: #fff; }
+        .field-input:focus {
+            border-color: var(--emerald-600);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
 
         .password-wrapper {
             position: relative;
@@ -221,25 +249,29 @@
             align-items: center;
             padding: 4px;
         }
+        .btn-toggle-pass:hover { color: var(--text-main); }
 
-        .btn-save-primary {
-            background: linear-gradient(90deg, var(--emerald-500), #14b8a6);
-            color: #022c22;
+        .btn-submit {
+            background: linear-gradient(135deg, var(--emerald-500), var(--emerald-700));
+            color: #ffffff;
             border: none;
-            border-radius: var(--radius);
+            border-radius: 8px;
             padding: 12px 16px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
             transition: filter 0.15s ease, transform 0.1s ease;
         }
-        .btn-save-primary:hover { filter: brightness(1.05); }
-        .btn-save-primary:active { transform: scale(0.98); }
+        .btn-submit:hover { filter: brightness(1.05); }
+        .btn-submit:active { transform: scale(0.98); }
 
+        /* Toast Notification */
         .toast-box {
             position: fixed;
             bottom: 24px;
@@ -249,10 +281,10 @@
             background: var(--bg-dark);
             color: #fff;
             padding: 10px 18px;
-            border-radius: var(--radius);
-            font-size: 13px;
+            border-radius: 8px;
+            font-size: 12.5px;
             font-weight: 700;
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
             white-space: nowrap;
         }
         .hidden { display: none !important; }
@@ -261,46 +293,49 @@
 <body>
 
     <div class="auth-container">
-        <div class="card-dark-header">
-            <div class="card-header-top">
-                <span class="card-header-title">Masuk Akun</span>
-                <a href="https://catat.sitenexs.com" class="btn-back">← Kembali</a>
+        <div class="auth-header">
+            <a href="https://catat.sitenexs.com" class="btn-back-absolute" title="Kembali">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </a>
+            <div class="auth-logo-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
             </div>
-            <div class="card-header-subtitle">Masuk untuk menyimpan riwayat catatan ke awan</div>
+            <div class="auth-title">Masuk Akun</div>
+            <div class="auth-subtitle">Masuk untuk menyinkronkan laporan keuangan ke Cloud</div>
         </div>
 
         <div class="auth-body">
-            <!-- Navigasi Tab -->
-            <div class="mode-switch" style="margin-bottom: 16px;">
+            <!-- Navigasi Tab / Mode Switch -->
+            <div class="mode-switch">
                 <button type="button" class="mode-btn active">Masuk</button>
-                <a href="https://catat.sitenexs.com/register/" class="mode-btn" style="text-align: center;">Daftar Akun Baru</a>
+                <a href="https://catat.sitenexs.com/register/" class="mode-btn">Daftar Akun Baru</a>
             </div>
 
             <!-- Tombol Google -->
-            <div style="margin-bottom: 14px;">
+            <div>
                 <button type="button" class="btn-google-auth" onclick="loginWithGoogle()">
                     <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.19v3.15C3.17 21.36 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.19C.43 8.1 0 9.99 0 12s.43 3.9 1.19 5.42l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.17 2.64 1.19 6.58l4.09 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
                     <span>Masuk dengan Akun Google</span>
                 </button>
-                <div class="auth-divider">ATAU GUNAKAN FORM MANUAL</div>
+                <div class="auth-divider">ATAU GUNAKAN EMAIL</div>
             </div>
 
             <!-- FORM LOGIN -->
             <form id="formLogin" onsubmit="handleEmailLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
                 <div class="field-group">
-                    <label class="field-label">Email</label>
+                    <label class="field-label">Alamat Email</label>
                     <input type="email" id="loginEmail" class="field-input" required placeholder="nama@email.com">
                 </div>
                 <div class="field-group">
-                    <label class="field-label">Password</label>
+                    <label class="field-label">Kata Sandi (Password)</label>
                     <div class="password-wrapper">
                         <input type="password" id="loginPass" class="field-input" required placeholder="••••••••">
-                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginPass', this)">
+                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginPass', this)" aria-label="Lihat sandi">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                         </button>
                     </div>
                 </div>
-                <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Masuk Sekarang</button>
+                <button type="submit" class="btn-submit">Masuk Sekarang</button>
             </form>
         </div>
     </div>
@@ -358,16 +393,13 @@
                 const result = await window.signInWithPopup(window.firebaseAuth, provider);
                 const user = result.user;
 
-                // Cek apakah data user sudah ada di Firestore
                 const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
                 const userDocSnap = await window.getDoc(userDocRef);
 
                 if (!userDocSnap.exists()) {
-                    // Jika belum terdaftar di database, arahkan ke halaman register
                     showToast('Akun belum terdaftar. Mengalihkan ke pendaftaran...');
                     setTimeout(() => window.location.href = 'https://catat.sitenexs.com/register/', 1000);
                 } else {
-                    // Jika sudah terdaftar, simpan data lokal dan arahkan ke domain utama
                     const data = userDocSnap.data();
                     if (data.bizProfile) {
                         localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(data.bizProfile));
@@ -388,16 +420,13 @@
                 const userCredential = await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
                 const user = userCredential.user;
 
-                // Cek apakah data user sudah ada di Firestore
                 const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
                 const userDocSnap = await window.getDoc(userDocRef);
 
                 if (!userDocSnap.exists()) {
-                    // Jika belum terdaftar di database, arahkan ke halaman register
                     showToast('Akun belum terdaftar. Mengalihkan ke pendaftaran...');
                     setTimeout(() => window.location.href = 'https://catat.sitenexs.com/register/', 1000);
                 } else {
-                    // Jika sudah terdaftar, simpan data lokal dan arahkan ke domain utama
                     const data = userDocSnap.data();
                     if (data.bizProfile) {
                         localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(data.bizProfile));
