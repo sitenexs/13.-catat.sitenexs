@@ -24,8 +24,8 @@
             --text-muted: #64748b;
             --border-color: #cbd5e1;
             --border-card: #334155;
-            --radius: 10px;
-            --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.35);
+            --radius: 12px;
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
 
         * {
@@ -41,102 +41,128 @@
             background: var(--bg-body);
             background-image: var(--bg-body-gradient);
             color: var(--text-main);
-            font-size: 14px;
+            font-size: 13.5px;
             line-height: 1.5;
-            padding: 24px 14px;
+            padding: 24px 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
         }
 
-        .auth-container {
-            width: 100%;
-            max-width: 460px;
-            background: var(--bg-surface);
-            border-radius: var(--radius);
-            border: 2px solid var(--border-card);
-            box-shadow: var(--shadow-lg);
-            overflow: hidden;
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
         }
 
-        .card-dark-header {
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Header Profil Modern */
+        .auth-header {
             background: var(--bg-dark);
             color: #fff;
-            padding: 18px 20px;
+            padding: 22px 24px 18px;
             display: flex;
             flex-direction: column;
             gap: 6px;
             border-bottom: 1px solid #334155;
+            text-align: center;
+            position: relative;
         }
 
-        .card-header-top {
+        .auth-logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--emerald-500), var(--emerald-900));
+            color: #fff;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            margin: 0 auto 6px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
         }
 
-        .card-header-title {
-            font-size: 16px;
+        .auth-title {
+            font-size: 18px;
             font-weight: 800;
+            letter-spacing: -0.01em;
         }
 
-        .card-header-subtitle {
+        .auth-subtitle {
             font-size: 11.5px;
             color: #94a3b8;
             font-weight: 500;
         }
 
-        .btn-back {
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
+        .btn-back-absolute {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             color: #cbd5e1;
-            padding: 6px 12px;
-            border-radius: var(--radius);
-            font-size: 12px;
-            font-weight: 700;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             text-decoration: none;
             transition: background 0.15s ease;
         }
-        .btn-back:hover { background: rgba(255, 255, 255, 0.2); }
+        .btn-back-absolute:hover { background: rgba(255, 255, 255, 0.18); }
 
+        /* Body Form */
         .auth-body {
-            padding: 22px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
         .field-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .field-label {
-            font-size: 11.5px;
+            font-size: 10.5px;
             font-weight: 800;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.04em;
         }
 
         .field-input {
             width: 100%;
-            padding: 11px 12px;
-            border-radius: var(--radius);
+            padding: 10px 12px;
+            border-radius: 8px;
             border: 1px solid var(--border-color);
             background: var(--bg-subtle);
             font-family: inherit;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--text-main);
             outline: none;
-            transition: border-color 0.2s ease, background-color 0.2s ease;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .field-input:focus { border-color: var(--emerald-600); background: #fff; }
+        .field-input:focus {
+            border-color: var(--emerald-600);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
 
         .password-wrapper {
             position: relative;
@@ -157,40 +183,67 @@
             align-items: center;
             padding: 4px;
         }
+        .btn-toggle-pass:hover { color: var(--text-main); }
 
-        .btn-save-primary {
-            background: linear-gradient(90deg, var(--emerald-500), #14b8a6);
-            color: #022c22;
+        .phone-group-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-verify-wa {
+            background: var(--emerald-50);
+            color: var(--emerald-900);
+            border: 1px solid #a7f3d0;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s ease;
+        }
+        .btn-verify-wa:hover { background: #d1fae5; }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--emerald-500), var(--emerald-700));
+            color: #ffffff;
             border: none;
-            border-radius: var(--radius);
+            border-radius: 8px;
             padding: 12px 16px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
             transition: filter 0.15s ease, transform 0.1s ease;
         }
-        .btn-save-primary:hover { filter: brightness(1.05); }
-        .btn-save-primary:active { transform: scale(0.98); }
+        .btn-submit:hover { filter: brightness(1.05); }
+        .btn-submit:active { transform: scale(0.98); }
 
-        .btn-icon-outline {
-            display: inline-flex;
-            align-items: center;
-            padding: 9px 14px;
-            border-radius: var(--radius);
-            border: 1px solid var(--border-color);
-            background: var(--bg-surface);
-            color: var(--text-main);
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.15s ease;
+        /* Footer Tautan Masuk */
+        .auth-footer-text {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 4px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
         }
-        .btn-icon-outline:hover { background: var(--bg-subtle); }
 
+        .auth-footer-text a {
+            color: var(--emerald-700);
+            text-decoration: none;
+            font-weight: 800;
+        }
+        .auth-footer-text a:hover { text-decoration: underline; }
+
+        /* Toast Notification */
         .toast-box {
             position: fixed;
             bottom: 24px;
@@ -200,10 +253,10 @@
             background: var(--bg-dark);
             color: #fff;
             padding: 10px 18px;
-            border-radius: var(--radius);
-            font-size: 13px;
+            border-radius: 8px;
+            font-size: 12.5px;
             font-weight: 700;
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
             white-space: nowrap;
         }
         .hidden { display: none !important; }
@@ -212,47 +265,58 @@
 <body>
 
     <div class="auth-container">
-        <div class="card-dark-header">
-            <div class="card-header-top">
-                <span class="card-header-title">Daftar Akun Baru</span>
-                <a href="index.html" class="btn-back">← Kembali ke Masuk</a>
+        <div class="auth-header">
+            <a href="index.html" class="btn-back-absolute" title="Kembali">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </a>
+            <div class="auth-logo-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
             </div>
-            <div class="card-header-subtitle">Daftarkan usaha Anda dan simpan data ke awan</div>
+            <div class="auth-title">Daftar Akun Baru</div>
+            <div class="auth-subtitle">Kelola dan amankan laporan keuangan UMKM Anda di Cloud</div>
         </div>
 
         <div class="auth-body">
-            <!-- HANYA FORM DAFTAR AKUN BARU -->
             <form id="formRegister" onsubmit="handleEmailRegister(event)" style="display:flex; flex-direction:column; gap:12px;">
                 <div class="field-group">
-                    <label class="field-label">Nama Lengkap (Username)</label>
-                    <input type="text" id="regName" class="field-input" required placeholder="Nama lengkap Anda...">
+                    <label class="field-label">Nama Lengkap (Pemilik)</label>
+                    <input type="text" id="regName" class="field-input" required placeholder="Contoh: Budi Santoso">
                 </div>
+
                 <div class="field-group">
                     <label class="field-label">Nama Bisnis / Usaha</label>
                     <input type="text" id="regBizName" class="field-input" required placeholder="Contoh: Toko Berkah Jaya">
                 </div>
+
                 <div class="field-group">
-                    <label class="field-label">Nomor Telepon / WhatsApp</label>
-                    <div style="display: flex; gap: 8px;">
+                    <label class="field-label">Nomor WhatsApp Aktif</label>
+                    <div class="phone-group-row">
                         <input type="tel" id="regPhone" class="field-input font-mono" style="flex:1;" required placeholder="081234567890">
-                        <button type="button" id="btnVerifyWa" class="btn-icon-outline" onclick="verifyWhatsAppNumber()" style="background:var(--emerald-50); color:var(--emerald-900); border-color:#a7f3d0; white-space:nowrap;">Verifikasi WA</button>
+                        <button type="button" id="btnVerifyWa" class="btn-verify-wa" onclick="verifyWhatsAppNumber()">Verifikasi WA</button>
                     </div>
                 </div>
+
                 <div class="field-group">
-                    <label class="field-label">Email</label>
+                    <label class="field-label">Alamat Email</label>
                     <input type="email" id="regEmail" class="field-input" required placeholder="nama@email.com">
                 </div>
+
                 <div class="field-group">
-                    <label class="field-label">Password</label>
+                    <label class="field-label">Kata Sandi (Password)</label>
                     <div class="password-wrapper">
-                        <input type="password" id="regPass" class="field-input" required placeholder="Buat password aman...">
-                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regPass', this)">
+                        <input type="password" id="regPass" class="field-input" required placeholder="Minimal 6 karakter...">
+                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regPass', this)" aria-label="Lihat sandi">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                         </button>
                     </div>
                 </div>
-                <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Daftar Akun Baru</button>
+
+                <button type="submit" class="btn-submit">Daftar Akun Sekarang</button>
             </form>
+
+            <div class="auth-footer-text">
+                Sudah punya akun? <a href="https://catat.sitenexs.com/signin">Masuk di sini</a>
+            </div>
         </div>
     </div>
 
@@ -305,7 +369,7 @@
         function verifyWhatsAppNumber() {
             const phone = document.getElementById('regPhone').value.trim();
             if (!phone || phone.length < 8) {
-                showToast('Masukkan nomor WhatsApp yang valid');
+                showToast('Masukkan nomor WhatsApp yang valid terlebih dahulu');
                 return;
             }
             const btn = document.getElementById('btnVerifyWa');
@@ -315,7 +379,7 @@
                 btn.textContent = '✓ Terverifikasi';
                 btn.style.background = 'var(--emerald-500)';
                 btn.style.color = '#fff';
-                showToast('✓ Nomor WhatsApp terverifikasi');
+                showToast('✓ Nomor WhatsApp berhasil diverifikasi');
             }, 800);
         }
 
@@ -340,13 +404,15 @@
                     name: bizName,
                     type: 'UMKM / Bisnis',
                     owner: `${name} — ${phone} (Terverifikasi WA)`,
-                    userAccount: email
+                    userAccount: email,
+                    noTelepon: phone,
+                    waVerified: true
                 };
 
-                await window.setDoc(window.doc(window.firebaseDb, "users", user.uid), { email, bizProfile });
+                await window.setDoc(window.doc(window.firebaseDb, "users", user.uid), { email, bizProfile, noTelepon: phone, waVerified: true });
                 localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
 
-                showToast('✓ Akun berhasil terdaftar');
+                showToast('✓ Akun berhasil terdaftar & tersinkronisasi');
                 setTimeout(() => window.location.href = 'index.html', 1000);
             } catch (err) {
                 showToast('Pendaftaran gagal: ' + err.message);
