@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Akun & Profil - ArthaUMKM Pro</title>
+    <title>Daftar / Masuk - ArthaUMKM Pro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,7 +14,6 @@
             --bg-surface: #ffffff;
             --bg-subtle: #f8fafc;
             --bg-dark: #0f172a;
-            --emerald-950: #022c22;
             --emerald-900: #064e3b;
             --emerald-700: #047857;
             --emerald-600: #059669;
@@ -173,19 +172,6 @@
         .auth-divider::before { margin-right: 10px; }
         .auth-divider::after { margin-left: 10px; }
 
-        .user-status-card {
-            background: var(--emerald-50);
-            border: 1px solid #a7f3d0;
-            border-radius: var(--radius);
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            font-size: 13.5px;
-            color: var(--emerald-900);
-            font-weight: 700;
-        }
-
         .field-group {
             display: flex;
             flex-direction: column;
@@ -291,113 +277,77 @@
     <div class="auth-container">
         <div class="card-dark-header">
             <div class="card-header-top">
-                <span class="card-header-title" id="modalTitleLabel">Daftar / Masuk Akun</span>
+                <span class="card-header-title">Daftar / Masuk Akun</span>
                 <a href="index.html" class="btn-back">← Kembali ke Kas</a>
             </div>
             <div class="card-header-subtitle">Masuk untuk menyimpan riwayat catatan ke awan</div>
         </div>
 
         <div class="auth-body">
-            <!-- TAMPILAN KETIKA SUDAH LOGIN (PROFIL) -->
-            <div id="authSection">
-                <div id="loggedInUserBox" class="hidden user-status-card">
-                    <div>
-                        <div style="font-size:10.5px; text-transform:uppercase; color:var(--emerald-700); letter-spacing:0.04em; margin-bottom:2px;">Status Akun: Aktif</div>
-                        <div id="loggedUserName" style="font-weight:800; font-size:14.5px; color:var(--emerald-950);">-</div>
-                        <div id="loggedUserBiz" style="font-size:12.5px; color:#064e3b; margin-top:3px;">-</div>
-                    </div>
-                    <button type="button" onclick="logoutAccount()" style="background:#fff; border:1px solid #a7f3d0; padding:8px 14px; border-radius:var(--radius); font-size:12.5px; font-weight:800; color:var(--rose-700); cursor:pointer; align-self:flex-start;">Keluar Akun</button>
-                </div>
+            <!-- PENGALIH TAB (MASUK / DAFTAR) -->
+            <div class="mode-switch" style="margin-bottom: 16px;">
+                <button type="button" id="tabLoginBtn" class="mode-btn active" onclick="switchAuthTab('login')">Masuk</button>
+                <button type="button" id="tabRegisterBtn" class="mode-btn" onclick="switchAuthTab('register')">Daftar Akun Baru</button>
             </div>
 
-            <!-- TAMPILAN FORMULIR (LOGIN / DAFTAR) -->
-            <div id="authFormsContainer">
-                <div class="mode-switch" style="margin-bottom: 16px;">
-                    <button type="button" id="tabLoginBtn" class="mode-btn active" onclick="switchAuthTab('login')">Masuk</button>
-                    <button type="button" id="tabRegisterBtn" class="mode-btn" onclick="switchAuthTab('register')">Daftar Akun Baru</button>
-                </div>
-
-                <!-- Bagian Tombol Google (Hanya tampil di Tab Masuk) -->
-                <div style="margin-bottom: 14px;" id="googleAuthSection">
-                    <button type="button" class="btn-google-auth" onclick="loginWithGoogle()">
-                        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.19v3.15C3.17 21.36 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.19C.43 8.1 0 9.99 0 12s.43 3.9 1.19 5.42l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.17 2.64 1.19 6.58l4.09 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                        <span>Masuk dengan Akun Google</span>
-                    </button>
-                    <div class="auth-divider">ATAU GUNAKAN FORM MANUAL</div>
-                </div>
-
-                <!-- 1. FORM LOGIN -->
-                <form id="formLogin" onsubmit="handleEmailLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
-                    <div class="field-group">
-                        <label class="field-label">Email</label>
-                        <input type="email" id="loginEmail" class="field-input" required placeholder="nama@email.com">
-                    </div>
-                    <div class="field-group">
-                        <label class="field-label">Password</label>
-                        <div class="password-wrapper">
-                            <input type="password" id="loginPass" class="field-input" required placeholder="••••••••">
-                            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginPass', this)">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Masuk Sekarang</button>
-                </form>
-
-                <!-- 2. FORM DAFTAR AKUN BARU (MURNI FORM DAFTAR) -->
-                <form id="formRegister" class="hidden" onsubmit="handleEmailRegister(event)" style="display:flex; flex-direction:column; gap:12px;">
-                    <div class="field-group">
-                        <label class="field-label">Nama Lengkap (Username)</label>
-                        <input type="text" id="regName" class="field-input" required placeholder="Nama lengkap Anda...">
-                    </div>
-                    <div class="field-group">
-                        <label class="field-label">Nama Bisnis / Usaha</label>
-                        <input type="text" id="regBizName" class="field-input" required placeholder="Contoh: Toko Berkah Jaya">
-                    </div>
-                    <div class="field-group">
-                        <label class="field-label">Nomor Telepon / WhatsApp</label>
-                        <div style="display: flex; gap: 8px;">
-                            <input type="tel" id="regPhone" class="field-input font-mono" style="flex:1;" required placeholder="081234567890">
-                            <button type="button" id="btnVerifyWa" class="btn-icon-outline" onclick="verifyWhatsAppNumber()" style="background:var(--emerald-50); color:var(--emerald-900); border-color:#a7f3d0; white-space:nowrap;">Verifikasi WA</button>
-                        </div>
-                    </div>
-                    <div class="field-group">
-                        <label class="field-label">Email</label>
-                        <input type="email" id="regEmail" class="field-input" required placeholder="nama@email.com">
-                    </div>
-                    <div class="field-group" id="regPasswordGroup">
-                        <label class="field-label">Password</label>
-                        <div class="password-wrapper">
-                            <input type="password" id="regPass" class="field-input" required placeholder="Buat password aman...">
-                            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regPass', this)">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Daftar Akun Baru</button>
-                </form>
+            <!-- Tombol Google (Hanya tampil di tab Masuk) -->
+            <div style="margin-bottom: 14px;" id="googleAuthSection">
+                <button type="button" class="btn-google-auth" onclick="loginWithGoogle()">
+                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.19v3.15C3.17 21.36 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.19C.43 8.1 0 9.99 0 12s.43 3.9 1.19 5.42l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.17 2.64 1.19 6.58l4.09 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+                    <span>Masuk dengan Akun Google</span>
+                </button>
+                <div class="auth-divider">ATAU GUNAKAN FORM MANUAL</div>
             </div>
 
-            <!-- 3. FORM PROFIL BISNIS (Muncul saat sudah masuk) -->
-            <form id="formEditProfile" class="hidden" onsubmit="saveBusinessProfile(event)" style="display:flex; flex-direction:column; gap:12px;">
-                <hr style="border:none; border-top:1px solid var(--border-color);">
-                <div style="font-size: 13px; font-weight: 800; color: var(--text-main);">Pengaturan Profil Bisnis</div>
+            <!-- 1. FORM LOGIN -->
+            <form id="formLogin" onsubmit="handleEmailLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
                 <div class="field-group">
-                    <label class="field-label">Nama Usaha</label>
-                    <input type="text" id="inputBizName" class="field-input" required placeholder="Nama usaha...">
+                    <label class="field-label">Email</label>
+                    <input type="email" id="loginEmail" class="field-input" required placeholder="nama@email.com">
                 </div>
                 <div class="field-group">
-                    <label class="field-label">Bidang Usaha</label>
-                    <input type="text" id="inputBizType" class="field-input" placeholder="Contoh: Kuliner / Retail / Jasa">
+                    <label class="field-label">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPass" class="field-input" required placeholder="••••••••">
+                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginPass', this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Masuk Sekarang</button>
+            </form>
+
+            <!-- 2. FORM DAFTAR AKUN BARU -->
+            <form id="formRegister" class="hidden" onsubmit="handleEmailRegister(event)" style="display:flex; flex-direction:column; gap:12px;">
+                <div class="field-group">
+                    <label class="field-label">Nama Lengkap (Username)</label>
+                    <input type="text" id="regName" class="field-input" required placeholder="Nama lengkap Anda...">
                 </div>
                 <div class="field-group">
-                    <label class="field-label">Pemilik & Kontak</label>
-                    <input type="text" id="inputBizOwner" class="field-input" placeholder="Nama pemilik & nomor HP...">
+                    <label class="field-label">Nama Bisnis / Usaha</label>
+                    <input type="text" id="regBizName" class="field-input" required placeholder="Contoh: Toko Berkah Jaya">
                 </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px;">
-                    <button type="button" onclick="resetDemoData()" style="background:none; border:none; color:var(--rose-700); font-size:12px; font-weight:700; cursor:pointer;">Atur Ulang Data</button>
-                    <button type="submit" class="btn-save-primary">Simpan Profil</button>
+                <div class="field-group">
+                    <label class="field-label">Nomor Telepon / WhatsApp</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="tel" id="regPhone" class="field-input font-mono" style="flex:1;" required placeholder="081234567890">
+                        <button type="button" id="btnVerifyWa" class="btn-icon-outline" onclick="verifyWhatsAppNumber()" style="background:var(--emerald-50); color:var(--emerald-900); border-color:#a7f3d0; white-space:nowrap;">Verifikasi WA</button>
+                    </div>
                 </div>
+                <div class="field-group">
+                    <label class="field-label">Email</label>
+                    <input type="email" id="regEmail" class="field-input" required placeholder="nama@email.com">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regPass" class="field-input" required placeholder="Buat password aman...">
+                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regPass', this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Daftar Akun Baru</button>
             </form>
         </div>
     </div>
@@ -406,8 +356,8 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-        import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBeJDNIxhK-p-lNErlL_u7scftNtVvydbw",
@@ -428,23 +378,13 @@
         window.signInWithPopup = signInWithPopup;
         window.signInWithEmailAndPassword = signInWithEmailAndPassword;
         window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
-        window.signOut = signOut;
-        window.onAuthStateChanged = onAuthStateChanged;
         window.doc = doc;
         window.setDoc = setDoc;
-        window.getDoc = getDoc;
     </script>
 
     <script>
         const STORAGE_BIZ_KEY = 'artha_umkm_purecss_biz_v9';
-        let currentUser = null;
         let isWaVerified = false;
-        let bizProfile = {
-            name: 'Usaha UMKM',
-            type: 'Pencatatan Keuangan',
-            owner: 'Pemilik — 081234567890',
-            userAccount: null
-        };
 
         function showToast(msg) {
             const el = document.getElementById('toastMessage');
@@ -487,53 +427,22 @@
             }, 800);
         }
 
-        function updateAuthUI() {
-            const loggedUserBox = document.getElementById('loggedInUserBox');
-            const authFormsContainer = document.getElementById('authFormsContainer');
-            const formEditProfile = document.getElementById('formEditProfile');
-
-            if (currentUser) {
-                loggedUserBox.classList.remove('hidden');
-                authFormsContainer.classList.add('hidden');
-                formEditProfile.classList.remove('hidden');
-                document.getElementById('loggedUserName').textContent = bizProfile.owner.split('—')[0].trim() || currentUser.email;
-                document.getElementById('loggedUserBiz').textContent = `${bizProfile.name} — ${bizProfile.type}`;
-                document.getElementById('modalTitleLabel').textContent = 'Profil & Pengaturan Akun';
-                
-                document.getElementById('inputBizName').value = bizProfile.name;
-                document.getElementById('inputBizType').value = bizProfile.type;
-                document.getElementById('inputBizOwner').value = bizProfile.owner;
-            } else {
-                loggedUserBox.classList.add('hidden');
-                authFormsContainer.classList.remove('hidden');
-                formEditProfile.classList.add('hidden');
-                document.getElementById('modalTitleLabel').textContent = 'Daftar / Masuk Akun';
-            }
-        }
-
         async function loginWithGoogle() {
             try {
                 const provider = new window.GoogleAuthProvider();
                 const result = await window.signInWithPopup(window.firebaseAuth, provider);
                 const user = result.user;
 
-                const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
-                const userDocSnap = await window.getDoc(userDocRef);
+                const bizProfile = {
+                    name: 'Usaha UMKM',
+                    type: 'UMKM / Bisnis',
+                    owner: `${user.displayName || 'Pemilik'} — Google Account`,
+                    userAccount: user.email
+                };
 
-                if (!userDocSnap.exists()) {
-                    bizProfile = {
-                        name: 'Usaha UMKM',
-                        type: 'UMKM / Bisnis',
-                        owner: `${user.displayName || 'Pemilik'} — Belum diatur`,
-                        userAccount: user.email
-                    };
-                    await window.setDoc(userDocRef, { email: user.email, bizProfile });
-                } else {
-                    const data = userDocSnap.data();
-                    if (data.bizProfile) bizProfile = { ...bizProfile, ...data.bizProfile };
-                }
-
+                await window.setDoc(window.doc(window.firebaseDb, "users", user.uid), { email: user.email, bizProfile }, { merge: true });
                 localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
+
                 showToast('✓ Berhasil masuk dengan Google');
                 setTimeout(() => window.location.href = 'index.html', 1000);
             } catch (err) {
@@ -571,7 +480,7 @@
                 const res = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
                 const user = res.user;
 
-                bizProfile = {
+                const bizProfile = {
                     name: bizName,
                     type: 'UMKM / Bisnis',
                     owner: `${name} — ${phone} (Terverifikasi WA)`,
@@ -587,58 +496,6 @@
                 showToast('Pendaftaran gagal: ' + err.message);
             }
         }
-
-        async function saveBusinessProfile(e) {
-            e.preventDefault();
-            bizProfile.name = document.getElementById('inputBizName').value.trim() || 'Usaha UMKM';
-            bizProfile.type = document.getElementById('inputBizType').value.trim() || 'UMKM';
-            bizProfile.owner = document.getElementById('inputBizOwner').value.trim();
-            
-            localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
-            if (currentUser) {
-                await window.setDoc(window.doc(window.firebaseDb, "users", currentUser.uid), {
-                    email: currentUser.email,
-                    bizProfile
-                }, { merge: true });
-            }
-            showToast('✓ Profil berhasil disimpan');
-        }
-
-        async function logoutAccount() {
-            try {
-                await window.signOut(window.firebaseAuth);
-                showToast('Berhasil keluar akun');
-            } catch (err) {
-                showToast('Gagal keluar');
-            }
-        }
-
-        function resetDemoData() {
-            localStorage.removeItem(STORAGE_BIZ_KEY);
-            showToast('Data berhasil diatur ulang');
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const rawBiz = localStorage.getItem(STORAGE_BIZ_KEY);
-            if (rawBiz) bizProfile = { ...bizProfile, ...JSON.parse(rawBiz) };
-
-            const checkAuthInterval = setInterval(() => {
-                if (window.firebaseAuth) {
-                    clearInterval(checkAuthInterval);
-                    window.onAuthStateChanged(window.firebaseAuth, async (user) => {
-                        currentUser = user;
-                        if (user) {
-                            const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
-                            const userDocSnap = await window.getDoc(userDocRef);
-                            if (userDocSnap.exists() && userDocSnap.data().bizProfile) {
-                                bizProfile = { ...bizProfile, ...userDocSnap.data().bizProfile };
-                            }
-                        }
-                        updateAuthUI();
-                    });
-                }
-            }, 100);
-        });
     </script>
 </body>
 </html>
