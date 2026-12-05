@@ -184,79 +184,51 @@
         }
         .btn-toggle-pass:hover { color: var(--text-main); }
 
-        /* Custom Phone & Dropdown Kode Negara */
+        /* Fixed Phone +62 Input Group */
         .phone-group { display: flex; gap: 8px; align-items: stretch; }
         
-        .custom-select-wrapper {
-            position: relative;
-            width: 86px;
-            flex-shrink: 0;
-        }
-        .custom-select-trigger {
+        .phone-input-wrapper {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            height: 100%;
+            flex: 1;
             background: var(--bg-subtle);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 0 10px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .phone-input-wrapper:focus-within {
+            border-color: var(--emerald-600);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .phone-prefix {
+            padding: 0 12px;
             font-size: 13px;
             font-weight: 700;
             color: var(--text-main);
-            cursor: pointer;
-        }
-        .custom-select-trigger:hover { border-color: #94a3b8; }
-        .custom-select-trigger i { font-size: 10px; color: var(--text-muted); }
-        
-        .custom-options {
-            position: absolute;
-            top: calc(100% + 4px);
-            left: 0;
-            width: 220px;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            z-index: 99;
-            display: none;
-            flex-direction: column;
-            text-align: left;
-            overflow: hidden;
-        }
-        .custom-select-wrapper.open .custom-options { display: flex; }
-        
-        .search-box {
-            padding: 8px;
-            border-bottom: 1px solid var(--border-color);
-            background: var(--bg-subtle);
-        }
-        .search-box input {
-            width: 100%;
-            padding: 6px 8px;
-            font-size: 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            background: #ffffff;
-            outline: none;
-        }
-        
-        .options-list {
-            list-style: none;
-            max-height: 160px;
-            overflow-y: auto;
-        }
-        .options-list li {
-            padding: 8px 12px;
-            font-size: 12.5px;
-            cursor: pointer;
+            background: rgba(0, 0, 0, 0.04);
+            border-right: 1px solid var(--border-color);
             display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--bg-subtle);
+            align-items: center;
+            white-space: nowrap;
+            user-select: none;
         }
-        .options-list li:hover { background: var(--emerald-50); color: var(--emerald-900); }
-        .options-list li span.code { font-weight: 700; color: var(--text-main); }
-        .options-list li span.country { color: var(--text-muted); }
+
+        .phone-input-wrapper input {
+            border: none;
+            background: transparent;
+            box-shadow: none !important;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            outline: none;
+            width: 100%;
+        }
 
         .btn-verify-wa {
             background: var(--emerald-50);
@@ -401,30 +373,21 @@
             <form id="formRegister" onsubmit="handleEmailRegister(event)" style="display:flex; flex-direction:column; gap:12px;">
                 <div class="field-group">
                     <label class="field-label">Nama Lengkap (Pemilik)</label>
-                    <input type="text" id="regName" class="field-input" required placeholder="Contoh: Budi Santoso">
+                    <input type="text" id="regName" class="field-input" required placeholder="nama kamu...">
                 </div>
 
                 <div class="field-group">
                     <label class="field-label">Nama Bisnis / Usaha</label>
-                    <input type="text" id="regBizName" class="field-input" required placeholder="Contoh: Toko Berkah Jaya">
+                    <input type="text" id="regBizName" class="field-input" required placeholder="nama kamu...">
                 </div>
 
                 <div class="field-group">
                     <label class="field-label">Nomor WhatsApp Aktif</label>
                     <div class="phone-group">
-                        <div class="custom-select-wrapper" id="custom-phone">
-                            <div class="custom-select-trigger">
-                                <span class="selected-val" id="selected-code-1">+62</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </div>
-                            <div class="custom-options">
-                                <div class="search-box">
-                                    <input type="text" placeholder="Cari negara..." class="search-country">
-                                </div>
-                                <ul class="options-list"></ul>
-                            </div>
+                        <div class="phone-input-wrapper">
+                            <span class="phone-prefix">+62</span>
+                            <input type="tel" id="regPhone" class="font-mono" required placeholder="81234567890">
                         </div>
-                        <input type="tel" id="regPhone" class="field-input font-mono" style="flex:1;" required placeholder="81234567890">
                         <button type="button" id="btnSendWaOtp" class="btn-verify-wa" onclick="requestWhatsAppOtp()">
                             <span id="btnSendWaOtpText">Verifikasi WA</span>
                         </button>
@@ -454,7 +417,7 @@
 
                 <div class="field-group">
                     <label class="field-label">Alamat Email</label>
-                    <input type="email" id="regEmail" class="field-input" required placeholder="nama@email.com">
+                    <input type="email" id="regEmail" class="field-input" required placeholder="nama kamu...">
                 </div>
 
                 <div class="field-group">
@@ -535,18 +498,16 @@
             waStatusText.className = `wa-status-text ${type}`;
         }
 
-        function sanitizeLocalNumber(raw, codeStr) {
+        function sanitizeLocalNumber(raw) {
             let digits = String(raw || '').replace(/\D/g, '');
-            const cleanCode = String(codeStr || '').replace(/\D/g, '');
-            if (cleanCode && digits.startsWith(cleanCode) && digits.length > cleanCode.length + 7) {
-                digits = digits.slice(cleanCode.length);
+            if (digits.startsWith('62') && digits.length > 9) {
+                digits = digits.slice(2);
             }
             return digits.replace(/^0+/, '');
         }
 
         phoneInputEl.addEventListener('input', () => {
-            const code = document.getElementById('selected-code-1').textContent;
-            const cleaned = sanitizeLocalNumber(phoneInputEl.value, code);
+            const cleaned = sanitizeLocalNumber(phoneInputEl.value);
             if (phoneInputEl.value !== cleaned) {
                 phoneInputEl.value = cleaned;
             }
@@ -622,8 +583,7 @@
         async function requestWhatsAppOtp() {
             if (isWaVerified) return;
 
-            const code = document.getElementById('selected-code-1').textContent;
-            const localNum = sanitizeLocalNumber(phoneInputEl.value, code);
+            const localNum = sanitizeLocalNumber(phoneInputEl.value);
             phoneInputEl.value = localNum;
 
             if (localNum.length < 7) {
@@ -632,7 +592,7 @@
                 return;
             }
 
-            const fullPhone = code.replace(/\D/g, '') + localNum;
+            const fullPhone = '62' + localNum;
             const tempUid = 'reg_' + fullPhone;
 
             btnSendWaOtp.disabled = true;
@@ -692,9 +652,8 @@
                 if (data.status) {
                     clearInterval(otpCooldownTimer);
                     isWaVerified = true;
-                    const code = document.getElementById('selected-code-1').textContent.trim();
-                    const localNum = sanitizeLocalNumber(phoneInputEl.value, code);
-                    verifiedWaNumber = code + localNum;
+                    const localNum = sanitizeLocalNumber(phoneInputEl.value);
+                    verifiedWaNumber = '+62' + localNum;
 
                     waOtpBox.style.display = 'none';
                     btnSendWaOtp.classList.add('verified');
@@ -713,56 +672,6 @@
                 btnConfirmWaOtpText.textContent = 'Konfirmasi Kode OTP';
             }
         }
-
-        const countryData = [
-            { code: '+62', name: 'Indonesia' }, { code: '+60', name: 'Malaysia' },
-            { code: '+65', name: 'Singapura' }, { code: '+673', name: 'Brunei' },
-            { code: '+66', name: 'Thailand' }, { code: '+63', name: 'Filipina' }
-        ];
-
-        function setupCustomSelect(wrapperId, valId) {
-            const wrapper = document.getElementById(wrapperId);
-            const trigger = wrapper.querySelector('.custom-select-trigger');
-            const list = wrapper.querySelector('.options-list');
-            const searchInput = wrapper.querySelector('.search-country');
-            const valDisplay = document.getElementById(valId);
-
-            const renderList = (data) => {
-                list.innerHTML = '';
-                data.forEach(country => {
-                    const li = document.createElement('li');
-                    li.innerHTML = `<span class="code">${country.code}</span> <span class="country">${country.name}</span>`;
-                    li.addEventListener('click', () => {
-                        valDisplay.textContent = country.code;
-                        wrapper.classList.remove('open');
-                    });
-                    list.appendChild(li);
-                });
-            };
-            renderList(countryData);
-
-            trigger.addEventListener('click', (e) => {
-                e.stopPropagation();
-                wrapper.classList.toggle('open');
-                searchInput.value = ''; 
-                renderList(countryData);
-                if (wrapper.classList.contains('open')) searchInput.focus();
-            });
-
-            searchInput.addEventListener('keyup', (e) => {
-                const keyword = e.target.value.toLowerCase();
-                const filtered = countryData.filter(c => 
-                    c.name.toLowerCase().includes(keyword) || c.code.includes(keyword)
-                );
-                renderList(filtered);
-            });
-        }
-
-        setupCustomSelect('custom-phone', 'selected-code-1');
-
-        document.addEventListener('click', () => {
-            document.querySelectorAll('.custom-select-wrapper').forEach(opt => opt.classList.remove('open'));
-        });
 
         function togglePasswordVisibility(fieldId, btnEl) {
             const input = document.getElementById(fieldId);
