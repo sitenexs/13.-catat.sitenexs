@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Daftar Akun Baru - SiteNexs.com</title>
+    <title>Daftar Akun Baru - ArthaUMKM Pro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --bg-body: #0f172a;
@@ -65,7 +66,6 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* Header Profil Modern */
         .auth-header {
             background: var(--bg-dark);
             color: #fff;
@@ -122,7 +122,6 @@
         }
         .btn-back-absolute:hover { background: rgba(255, 255, 255, 0.18); }
 
-        /* Body Form */
         .auth-body {
             padding: 24px;
             display: flex;
@@ -185,11 +184,79 @@
         }
         .btn-toggle-pass:hover { color: var(--text-main); }
 
-        .phone-group-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
+        /* Custom Phone & Dropdown Kode Negara */
+        .phone-group { display: flex; gap: 8px; align-items: stretch; }
+        
+        .custom-select-wrapper {
+            position: relative;
+            width: 86px;
+            flex-shrink: 0;
         }
+        .custom-select-trigger {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .custom-select-trigger:hover { border-color: #94a3b8; }
+        .custom-select-trigger i { font-size: 10px; color: var(--text-muted); }
+        
+        .custom-options {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            width: 220px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            z-index: 99;
+            display: none;
+            flex-direction: column;
+            text-align: left;
+            overflow: hidden;
+        }
+        .custom-select-wrapper.open .custom-options { display: flex; }
+        
+        .search-box {
+            padding: 8px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+        }
+        .search-box input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: #ffffff;
+            outline: none;
+        }
+        
+        .options-list {
+            list-style: none;
+            max-height: 160px;
+            overflow-y: auto;
+        }
+        .options-list li {
+            padding: 8px 12px;
+            font-size: 12.5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--bg-subtle);
+        }
+        .options-list li:hover { background: var(--emerald-50); color: var(--emerald-900); }
+        .options-list li span.code { font-weight: 700; color: var(--text-main); }
+        .options-list li span.country { color: var(--text-muted); }
 
         .btn-verify-wa {
             background: var(--emerald-50);
@@ -202,8 +269,64 @@
             cursor: pointer;
             white-space: nowrap;
             transition: background 0.15s ease;
+            flex-shrink: 0;
         }
-        .btn-verify-wa:hover { background: #d1fae5; }
+        .btn-verify-wa:hover:not(:disabled) { background: #d1fae5; }
+        .btn-verify-wa:disabled { opacity: 0.75; cursor: not-allowed; }
+        .btn-verify-wa.verified { background: var(--emerald-500); color: #fff; border-color: var(--emerald-600); cursor: default; }
+
+        /* Kotak OTP 6 Digit */
+        .wa-otp-box {
+            margin-top: 4px;
+            padding: 12px;
+            background: var(--emerald-50);
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .wa-otp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--emerald-900);
+            text-transform: uppercase;
+        }
+        .otp-digits-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .otp-digit-input {
+            width: 100%;
+            height: 40px;
+            padding: 0;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 800;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            outline: none;
+        }
+        .otp-digit-input:focus {
+            border-color: var(--emerald-600);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+        .wa-status-text {
+            margin-top: 2px;
+            font-size: 11.5px;
+            font-weight: 600;
+            display: none;
+        }
+        .wa-status-text.error { display: block; color: var(--rose-700); }
+        .wa-status-text.success { display: block; color: var(--emerald-700); }
 
         .btn-submit {
             background: linear-gradient(135deg, var(--emerald-500), var(--emerald-700));
@@ -225,7 +348,6 @@
         .btn-submit:hover { filter: brightness(1.05); }
         .btn-submit:active { transform: scale(0.98); }
 
-        /* Footer Tautan Masuk */
         .auth-footer-text {
             text-align: center;
             font-size: 12px;
@@ -243,7 +365,6 @@
         }
         .auth-footer-text a:hover { text-decoration: underline; }
 
-        /* Toast Notification */
         .toast-box {
             position: fixed;
             bottom: 24px;
@@ -290,10 +411,45 @@
 
                 <div class="field-group">
                     <label class="field-label">Nomor WhatsApp Aktif</label>
-                    <div class="phone-group-row">
-                        <input type="tel" id="regPhone" class="field-input font-mono" style="flex:1;" required placeholder="081234567890">
-                        <button type="button" id="btnVerifyWa" class="btn-verify-wa" onclick="verifyWhatsAppNumber()">Verifikasi WA</button>
+                    <div class="phone-group">
+                        <div class="custom-select-wrapper" id="custom-phone">
+                            <div class="custom-select-trigger">
+                                <span class="selected-val" id="selected-code-1">+62</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="custom-options">
+                                <div class="search-box">
+                                    <input type="text" placeholder="Cari negara..." class="search-country">
+                                </div>
+                                <ul class="options-list"></ul>
+                            </div>
+                        </div>
+                        <input type="tel" id="regPhone" class="field-input font-mono" style="flex:1;" required placeholder="81234567890">
+                        <button type="button" id="btnSendWaOtp" class="btn-verify-wa" onclick="requestWhatsAppOtp()">
+                            <span id="btnSendWaOtpText">Verifikasi WA</span>
+                        </button>
                     </div>
+
+                    <!-- Kotak 6 Digit OTP WhatsApp -->
+                    <div class="wa-otp-box" id="waOtpBox" style="display: none;">
+                        <div class="wa-otp-header">
+                            <span>Masukkan 6 Digit OTP</span>
+                            <span id="otpCountdownText" style="color: var(--text-muted); font-weight: 500;"></span>
+                        </div>
+                        <div class="otp-digits-row" id="regOtpBoxes">
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Digit 1">
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Digit 2">
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Digit 3">
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Digit 4">
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Digit 5">
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="Digit 6">
+                        </div>
+                        <button type="button" class="btn-submit" id="btnConfirmWaOtp" onclick="confirmWhatsAppOtp()" style="padding: 8px; font-size: 12px; margin-top: 0;">
+                            <span id="btnConfirmWaOtpText">Konfirmasi Kode OTP</span>
+                        </button>
+                    </div>
+
+                    <div class="wa-status-text" id="waStatusText"></div>
                 </div>
 
                 <div class="field-group">
@@ -349,7 +505,22 @@
 
     <script>
         const STORAGE_BIZ_KEY = 'artha_umkm_purecss_biz_v9';
+        const WORKER_URL = 'https://sitenexs-otp.sitenexs.workers.dev';
+
         let isWaVerified = false;
+        let verifiedWaNumber = '';
+        let otpSession = { uid: '', token: '', expiredAt: 0 };
+        let otpCooldownTimer = null;
+
+        const phoneInputEl = document.getElementById('regPhone');
+        const btnSendWaOtp = document.getElementById('btnSendWaOtp');
+        const btnSendWaOtpText = document.getElementById('btnSendWaOtpText');
+        const waOtpBox = document.getElementById('waOtpBox');
+        const regOtpDigits = Array.from(document.querySelectorAll('#regOtpBoxes .otp-digit-input'));
+        const btnConfirmWaOtp = document.getElementById('btnConfirmWaOtp');
+        const btnConfirmWaOtpText = document.getElementById('btnConfirmWaOtpText');
+        const waStatusText = document.getElementById('waStatusText');
+        const otpCountdownText = document.getElementById('otpCountdownText');
 
         function showToast(msg) {
             const el = document.getElementById('toastMessage');
@@ -359,6 +530,240 @@
             window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
         }
 
+        function setWaStatus(msg, type = 'error') {
+            waStatusText.textContent = msg;
+            waStatusText.className = `wa-status-text ${type}`;
+        }
+
+        function sanitizeLocalNumber(raw, codeStr) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            const cleanCode = String(codeStr || '').replace(/\D/g, '');
+            if (cleanCode && digits.startsWith(cleanCode) && digits.length > cleanCode.length + 7) {
+                digits = digits.slice(cleanCode.length);
+            }
+            return digits.replace(/^0+/, '');
+        }
+
+        phoneInputEl.addEventListener('input', () => {
+            const code = document.getElementById('selected-code-1').textContent;
+            const cleaned = sanitizeLocalNumber(phoneInputEl.value, code);
+            if (phoneInputEl.value !== cleaned) {
+                phoneInputEl.value = cleaned;
+            }
+            if (isWaVerified) {
+                isWaVerified = false;
+                verifiedWaNumber = '';
+                btnSendWaOtp.classList.remove('verified');
+                btnSendWaOtp.disabled = false;
+                btnSendWaOtpText.innerHTML = 'Verifikasi WA';
+                waStatusText.style.display = 'none';
+            }
+        });
+
+        function getRegOtpCode() {
+            return regOtpDigits.map(el => el.value.trim()).join('');
+        }
+
+        regOtpDigits.forEach((input, idx) => {
+            input.addEventListener('input', (e) => {
+                const val = e.target.value.replace(/\D/g, '');
+                e.target.value = val ? val.slice(-1) : '';
+                if (e.target.value && idx < regOtpDigits.length - 1) {
+                    regOtpDigits[idx + 1].focus();
+                } else if (getRegOtpCode().length === 6) {
+                    btnConfirmWaOtp.focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !input.value && idx > 0) {
+                    regOtpDigits[idx - 1].value = '';
+                    regOtpDigits[idx - 1].focus();
+                } else if (e.key === 'ArrowLeft' && idx > 0) {
+                    regOtpDigits[idx - 1].focus();
+                } else if (e.key === 'ArrowRight' && idx < regOtpDigits.length - 1) {
+                    regOtpDigits[idx + 1].focus();
+                }
+            });
+
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                pasted.split('').forEach((ch, i) => {
+                    if (regOtpDigits[i]) regOtpDigits[i].value = ch;
+                });
+                const targetIdx = Math.min(pasted.length, regOtpDigits.length - 1);
+                regOtpDigits[targetIdx].focus();
+            });
+        });
+
+        function startWaOtpCooldown(seconds = 60) {
+            clearInterval(otpCooldownTimer);
+            btnSendWaOtp.disabled = true;
+            let sisa = seconds;
+            btnSendWaOtpText.textContent = `${sisa}d`;
+            otpCountdownText.textContent = `Kirim ulang ${sisa}d`;
+            otpCooldownTimer = setInterval(() => {
+                sisa--;
+                if (sisa <= 0) {
+                    clearInterval(otpCooldownTimer);
+                    if (!isWaVerified) {
+                        btnSendWaOtp.disabled = false;
+                        btnSendWaOtpText.textContent = 'Kirim Ulang';
+                    }
+                    otpCountdownText.textContent = '';
+                } else {
+                    btnSendWaOtpText.textContent = `${sisa}d`;
+                    otpCountdownText.textContent = `Kirim ulang ${sisa}d`;
+                }
+            }, 1000);
+        }
+
+        async function requestWhatsAppOtp() {
+            if (isWaVerified) return;
+
+            const code = document.getElementById('selected-code-1').textContent;
+            const localNum = sanitizeLocalNumber(phoneInputEl.value, code);
+            phoneInputEl.value = localNum;
+
+            if (localNum.length < 7) {
+                showToast('Masukkan nomor WhatsApp yang valid terlebih dahulu');
+                phoneInputEl.focus();
+                return;
+            }
+
+            const fullPhone = code.replace(/\D/g, '') + localNum;
+            const tempUid = 'reg_' + fullPhone;
+
+            btnSendWaOtp.disabled = true;
+            btnSendWaOtpText.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+            try {
+                const res = await fetch(`${WORKER_URL}/send`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ uid: tempUid, phone: fullPhone })
+                });
+                const data = await res.json();
+
+                if (data.status) {
+                    otpSession = { uid: tempUid, token: data.token, expiredAt: data.expiredAt };
+                    waOtpBox.style.display = 'block';
+                    regOtpDigits.forEach(el => el.value = '');
+                    regOtpDigits[0].focus();
+                    setWaStatus(data.message, 'success');
+                    startWaOtpCooldown(60);
+                    showToast('Kode OTP telah dikirim ke WhatsApp Anda');
+                } else {
+                    setWaStatus(data.message, 'error');
+                    btnSendWaOtp.disabled = false;
+                    btnSendWaOtpText.textContent = 'Verifikasi WA';
+                }
+            } catch (err) {
+                setWaStatus('Gagal terhubung ke server OTP.', 'error');
+                btnSendWaOtp.disabled = false;
+                btnSendWaOtpText.textContent = 'Verifikasi WA';
+            }
+        }
+
+        async function confirmWhatsAppOtp() {
+            const otpCode = getRegOtpCode();
+            if (otpCode.length !== 6) {
+                setWaStatus('Masukkan 6 digit kode OTP dari WhatsApp Anda.', 'error');
+                return;
+            }
+
+            btnConfirmWaOtp.disabled = true;
+            btnConfirmWaOtpText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memeriksa...';
+
+            try {
+                const res = await fetch(`${WORKER_URL}/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        uid: otpSession.uid,
+                        code: otpCode,
+                        token: otpSession.token,
+                        expiredAt: otpSession.expiredAt
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status) {
+                    clearInterval(otpCooldownTimer);
+                    isWaVerified = true;
+                    const code = document.getElementById('selected-code-1').textContent.trim();
+                    const localNum = sanitizeLocalNumber(phoneInputEl.value, code);
+                    verifiedWaNumber = code + localNum;
+
+                    waOtpBox.style.display = 'none';
+                    btnSendWaOtp.classList.add('verified');
+                    btnSendWaOtp.disabled = true;
+                    btnSendWaOtpText.innerHTML = '✓ Terverifikasi';
+                    setWaStatus('Nomor WhatsApp berhasil terverifikasi!', 'success');
+                    showToast('✓ Nomor WhatsApp terverifikasi');
+                } else {
+                    setWaStatus(data.message, 'error');
+                    btnConfirmWaOtp.disabled = false;
+                    btnConfirmWaOtpText.textContent = 'Konfirmasi Kode OTP';
+                }
+            } catch (err) {
+                setWaStatus('Gagal memverifikasi kode OTP.', 'error');
+                btnConfirmWaOtp.disabled = false;
+                btnConfirmWaOtpText.textContent = 'Konfirmasi Kode OTP';
+            }
+        }
+
+        const countryData = [
+            { code: '+62', name: 'Indonesia' }, { code: '+60', name: 'Malaysia' },
+            { code: '+65', name: 'Singapura' }, { code: '+673', name: 'Brunei' },
+            { code: '+66', name: 'Thailand' }, { code: '+63', name: 'Filipina' }
+        ];
+
+        function setupCustomSelect(wrapperId, valId) {
+            const wrapper = document.getElementById(wrapperId);
+            const trigger = wrapper.querySelector('.custom-select-trigger');
+            const list = wrapper.querySelector('.options-list');
+            const searchInput = wrapper.querySelector('.search-country');
+            const valDisplay = document.getElementById(valId);
+
+            const renderList = (data) => {
+                list.innerHTML = '';
+                data.forEach(country => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<span class="code">${country.code}</span> <span class="country">${country.name}</span>`;
+                    li.addEventListener('click', () => {
+                        valDisplay.textContent = country.code;
+                        wrapper.classList.remove('open');
+                    });
+                    list.appendChild(li);
+                });
+            };
+            renderList(countryData);
+
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                wrapper.classList.toggle('open');
+                searchInput.value = ''; 
+                renderList(countryData);
+                if (wrapper.classList.contains('open')) searchInput.focus();
+            });
+
+            searchInput.addEventListener('keyup', (e) => {
+                const keyword = e.target.value.toLowerCase();
+                const filtered = countryData.filter(c => 
+                    c.name.toLowerCase().includes(keyword) || c.code.includes(keyword)
+                );
+                renderList(filtered);
+            });
+        }
+
+        setupCustomSelect('custom-phone', 'selected-code-1');
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.custom-select-wrapper').forEach(opt => opt.classList.remove('open'));
+        });
+
         function togglePasswordVisibility(fieldId, btnEl) {
             const input = document.getElementById(fieldId);
             if (!input) return;
@@ -366,33 +771,15 @@
             input.type = isPassword ? 'text' : 'password';
         }
 
-        function verifyWhatsAppNumber() {
-            const phone = document.getElementById('regPhone').value.trim();
-            if (!phone || phone.length < 8) {
-                showToast('Masukkan nomor WhatsApp yang valid terlebih dahulu');
-                return;
-            }
-            const btn = document.getElementById('btnVerifyWa');
-            btn.textContent = 'Memverifikasi...';
-            setTimeout(() => {
-                isWaVerified = true;
-                btn.textContent = '✓ Terverifikasi';
-                btn.style.background = 'var(--emerald-500)';
-                btn.style.color = '#fff';
-                showToast('✓ Nomor WhatsApp berhasil diverifikasi');
-            }, 800);
-        }
-
         async function handleEmailRegister(e) {
             e.preventDefault();
             const name = document.getElementById('regName').value.trim();
             const bizName = document.getElementById('regBizName').value.trim();
-            const phone = document.getElementById('regPhone').value.trim();
             const email = document.getElementById('regEmail').value.trim();
             const pass = document.getElementById('regPass').value.trim();
 
             if (!isWaVerified) {
-                showToast('Harap verifikasi nomor WhatsApp terlebih dahulu');
+                showToast('Harap verifikasi nomor WhatsApp terlebih dahulu via OTP');
                 return;
             }
 
@@ -400,16 +787,25 @@
                 const res = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
                 const user = res.user;
 
+                const digitsOnly = verifiedWaNumber.replace(/\D/g, '');
                 const bizProfile = {
                     name: bizName,
                     type: 'UMKM / Bisnis',
-                    owner: `${name} — ${phone} (Terverifikasi WA)`,
+                    owner: `${name} — ${verifiedWaNumber} (Terverifikasi WA)`,
                     userAccount: email,
-                    noTelepon: phone,
+                    noTelepon: verifiedWaNumber,
                     waVerified: true
                 };
 
-                await window.setDoc(window.doc(window.firebaseDb, "users", user.uid), { email, bizProfile, noTelepon: phone, waVerified: true });
+                await window.setDoc(window.doc(window.firebaseDb, "users", user.uid), { 
+                    email, 
+                    bizProfile, 
+                    noWa: digitsOnly,
+                    noTelepon: verifiedWaNumber, 
+                    waVerified: true,
+                    waVerifiedAt: new Date().toISOString()
+                });
+                
                 localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
 
                 showToast('✓ Akun berhasil terdaftar & tersinkronisasi');
