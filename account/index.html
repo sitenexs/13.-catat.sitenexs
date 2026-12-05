@@ -456,10 +456,6 @@
 
         function switchAuthTab(tab) {
             const isLogin = tab === 'login';
-            document.getElementById('regEmail').readOnly = false;
-            document.getElementById('regPasswordGroup').classList.remove('hidden');
-            document.getElementById('regPass').required = true;
-
             document.getElementById('formLogin').classList.toggle('hidden', !isLogin);
             document.getElementById('formRegister').classList.toggle('hidden', isLogin);
             document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
@@ -525,7 +521,6 @@
                 const userDocSnap = await window.getDoc(userDocRef);
 
                 if (!userDocSnap.exists()) {
-                    // Jika akun Google belum terdaftar di database, buatkan data profil otomatis
                     bizProfile = {
                         name: 'Usaha UMKM',
                         type: 'UMKM / Bisnis',
