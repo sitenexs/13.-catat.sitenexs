@@ -50,11 +50,15 @@
             line-height: 1.5;
             overflow-x: hidden;
             padding-bottom: 104px;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .font-mono {
             font-family: 'JetBrains Mono', monospace;
             font-variant-numeric: tabular-nums;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .hidden { display: none !important; }
@@ -109,18 +113,16 @@
             font-size: 15px;
             font-weight: 800;
             color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .brand-sub {
             font-size: 11px;
             font-weight: 600;
             color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .topbar-actions {
@@ -248,7 +250,8 @@
             font-weight: 800;
             letter-spacing: -0.02em;
             margin-top: 2px;
-            white-space: nowrap;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         @media (min-width: 480px) {
@@ -276,7 +279,8 @@
             font-weight: 800;
             color: #6ee7b7;
             margin-top: 2px;
-            white-space: nowrap;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .margin-tag {
@@ -324,9 +328,8 @@
             font-weight: 800;
             margin-top: 3px;
             color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         @media (min-width: 480px) {
@@ -907,6 +910,8 @@
             font-weight: 600;
             color: var(--text-main);
             outline: none;
+            word-break: break-word;
+            overflow-wrap: break-word;
             transition: border-color 0.2s ease;
         }
 
@@ -1056,6 +1061,7 @@
             color: var(--text-main);
             line-height: 1.4;
             word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tx-right {
@@ -1071,6 +1077,8 @@
             font-size: 12.5px;
             font-weight: 800;
             white-space: nowrap;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tx-amount.in { color: var(--emerald-700); }
@@ -1161,7 +1169,8 @@
             border: 2px solid var(--border-card);
             width: 100%;
             max-width: 440px;
-            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
             box-shadow: var(--shadow-lg);
             animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -1189,24 +1198,6 @@
             transition: background-color 0.15s ease;
         }
         .btn-google-auth:hover { background: #f8fafc; }
-
-        .btn-whatsapp-auth {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 11px;
-            border-radius: var(--radius);
-            border: 1px solid #25d366;
-            background: #25d366;
-            color: #ffffff;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: filter 0.15s ease;
-        }
-        .btn-whatsapp-auth:hover { filter: brightness(0.95); }
 
         .auth-divider {
             display: flex;
@@ -1588,11 +1579,11 @@
             <div style="font-size: 32px; margin-bottom: 10px;">⚠️</div>
             <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">Pemberitahuan Penyimpanan</h3>
             <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px;">
-                Penyimpanan catatan kamu masih disimpan di lokal nih, yuk login agar catatan kamu bisa tersimpan dan tidak akan hilang.
+                Penyimpanan catatan kamu masih disimpan di lokal nih, yuk daftar/login agar catatan kamu tersimpan aman di Cloud Firebase.
             </p>
             <div style="display: flex; gap: 10px; justify-content: center;">
                 <button type="button" class="btn-icon-outline" onclick="closeLocalWarningModal()">Nanti Saja</button>
-                <button type="button" class="btn-save-primary" onclick="closeLocalWarningModal(); openBusinessModal();">Login Sekarang</button>
+                <button type="button" class="btn-save-primary" onclick="closeLocalWarningModal(); openBusinessModal();">Daftar / Login</button>
             </div>
         </div>
     </div>
@@ -1632,67 +1623,113 @@
         </div>
     </div>
 
-    <!-- ================= MODAL PROFIL & LOGIN AKUN ================= -->
+    <!-- ================= MODAL PROFIL & DAFTAR/LOGIN AKUN ================= -->
     <div id="businessModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeBusinessModal()">
-        <div class="modal-box">
-            <div class="card-dark-header">
-                <span style="font-size:13.5px; font-weight:800;">Profil & Akun</span>
+        <div class="modal-box" style="padding: 18px;">
+            <div class="card-dark-header" style="margin: -18px -18px 14px -18px; border-radius: 0;">
+                <span style="font-size:13.5px; font-weight:800;" id="modalTitleLabel">Profil & Akun</span>
                 <button type="button" onclick="closeBusinessModal()" style="background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;">✕</button>
             </div>
-            <div style="padding:18px; display:flex; flex-direction:column; gap:14px;">
-                
-                <!-- Status Login / Tombol Login -->
-                <div id="authSection">
-                    <div id="loggedInUserBox" class="hidden user-status-card">
-                        <div>
-                            <div style="font-size:10px; text-transform:uppercase; color:var(--emerald-700);">Masuk Sebagai:</div>
-                            <div id="loggedUserName" style="font-weight:800; font-size:13px;">-</div>
-                        </div>
-                        <button type="button" onclick="logoutAccount()" style="background:#fff; border:1px solid #a7f3d0; padding:4px 10px; border-radius:var(--radius); font-size:11px; font-weight:700; color:var(--rose-700); cursor:pointer;">Keluar</button>
+
+            <!-- Status Login -->
+            <div id="authSection" style="margin-bottom: 14px;">
+                <div id="loggedInUserBox" class="hidden user-status-card">
+                    <div>
+                        <div style="font-size:10px; text-transform:uppercase; color:var(--emerald-700);">Masuk Sebagai:</div>
+                        <div id="loggedUserName" style="font-weight:800; font-size:13px;">-</div>
+                        <div id="loggedUserBiz" style="font-size:11px; color:#064e3b; margin-top:2px;">-</div>
                     </div>
+                    <button type="button" onclick="logoutAccount()" style="background:#fff; border:1px solid #a7f3d0; padding:4px 10px; border-radius:var(--radius); font-size:11px; font-weight:700; color:var(--rose-700); cursor:pointer;">Keluar</button>
+                </div>
+            </div>
 
-                    <div id="loggedOutButtons" class="auth-buttons-grid">
-                        <button type="button" class="btn-google-auth" onclick="loginWithGoogle()">
-                            <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.19v3.15C3.17 21.36 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.19C.43 8.1 0 9.99 0 12s.43 3.9 1.19 5.42l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.17 2.64 1.19 6.58l4.09 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                            <span>Masuk dengan Akun Google</span>
-                        </button>
-
-                        <div class="auth-divider">ATAU EMAIL & PASSWORD</div>
-
-                        <div style="display:flex; flex-direction:column; gap:8px;">
-                            <input type="email" id="inputEmailAuth" class="field-input" placeholder="email@domain.com">
-                            <input type="password" id="inputPassAuth" class="field-input" placeholder="Password">
-                            <div style="display:flex; gap:8px;">
-                                <button type="button" class="btn-icon-outline" style="flex:1; justify-content:center;" onclick="registerWithEmail()">Daftar</button>
-                                <button type="button" class="btn-save-primary" style="flex:1; justify-content:center;" onclick="loginWithEmail()">Masuk</button>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Form Pendaftaran / Login -->
+            <div id="authFormsContainer">
+                <div style="display: flex; gap: 8px; margin-bottom: 14px;" class="no-print">
+                    <button type="button" id="tabLoginBtn" class="mode-btn active" style="flex:1; padding:8px; background:var(--bg-subtle); color:var(--text-main);" onclick="switchAuthTab('login')">Masuk</button>
+                    <button type="button" id="tabRegisterBtn" class="mode-btn" style="flex:1; padding:8px; background:var(--bg-subtle); color:var(--text-main);" onclick="switchAuthTab('register')">Daftar Akun Baru</button>
                 </div>
 
-                <hr style="border:none; border-top:1px solid var(--border-color);">
+                <!-- Tombol Google Auth (Selalu Muncul) -->
+                <div class="auth-buttons-grid" style="margin-bottom: 14px;">
+                    <button type="button" class="btn-google-auth" onclick="loginWithGoogle()">
+                        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.19v3.15C3.17 21.36 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.19C.43 8.1 0 9.99 0 12s.43 3.9 1.19 5.42l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.17 2.64 1.19 6.58l4.09 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+                        <span>Masuk dengan Akun Google</span>
+                    </button>
+                    <div class="auth-divider">ATAU FORM MANUAL</div>
+                </div>
 
-                <!-- Form Detail Usaha -->
-                <form onsubmit="saveBusinessProfile(event)" style="display:flex; flex-direction:column; gap:12px;">
+                <!-- FORM LOGIN -->
+                <form id="formLogin" onsubmit="handleEmailLogin(event)" style="display:flex; flex-direction:column; gap:10px;">
                     <div class="field-group">
-                        <label class="field-label">Nama Usaha</label>
-                        <input type="text" id="inputBizName" class="field-input" required>
-                    </div>
-                    <div class="field-group">
-                        <label class="field-label">Bidang Usaha</label>
-                        <input type="text" id="inputBizType" class="field-input">
+                        <label class="field-label">Email</label>
+                        <input type="email" id="loginEmail" class="field-input" required placeholder="email@domain.com">
                     </div>
                     <div class="field-group">
-                        <label class="field-label">Pemilik & Alamat</label>
-                        <input type="text" id="inputBizOwner" class="field-input">
+                        <label class="field-label">Password</label>
+                        <input type="password" id="loginPass" class="field-input" required placeholder="••••••••">
                     </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:4px;">
-                        <button type="button" onclick="resetDemoData()" style="background:none; border:none; color:var(--rose-700); font-size:11.5px; font-weight:700; cursor:pointer;">Reset Data</button>
-                        <button type="submit" class="btn-save-primary">Simpan Profil</button>
-                    </div>
+                    <button type="submit" class="btn-save-primary" style="justify-content:center; margin-top: 6px;">Masuk Sekarang</button>
                 </form>
 
+                <!-- FORM DAFTAR Wajib (Nama, Nama Bisnis, Alamat, Telepon, Password, Ulangi Password) -->
+                <form id="formRegister" class="hidden" onsubmit="handleEmailRegister(event)" style="display:flex; flex-direction:column; gap:10px;">
+                    <div class="field-group">
+                        <label class="field-label">Nama Lengkap</label>
+                        <input type="text" id="regName" class="field-input" required placeholder="Raka Pratama">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Nama Bisnis / Usaha</label>
+                        <input type="text" id="regBizName" class="field-input" required placeholder="Kopi Senja Roastery">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Alamat Usaha</label>
+                        <input type="text" id="regAddress" class="field-input" required placeholder="Jl. Sudirman No. 45">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Telepon / WhatsApp</label>
+                        <input type="tel" id="regPhone" class="field-input font-mono" required placeholder="081234567890">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Email</label>
+                        <input type="email" id="regEmail" class="field-input" required placeholder="email@domain.com">
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label class="field-label">Password</label>
+                            <input type="password" id="regPass" class="field-input" required placeholder="••••••••">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Ulangi Password</label>
+                            <input type="password" id="regPassConfirm" class="field-input" required placeholder="••••••••">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-save-primary" style="justify-content:center; margin-top: 6px;">Daftar & Simpan</button>
+                </form>
             </div>
+
+            <!-- Form Edit Profil Terpisah (Muncul setelah Login) -->
+            <form id="formEditProfile" class="hidden" onsubmit="saveBusinessProfile(event)" style="display:flex; flex-direction:column; gap:12px; margin-top: 14px;">
+                <hr style="border:none; border-top:1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 800; color: var(--text-main);">Pengaturan Profil Bisnis</div>
+                <div class="field-group">
+                    <label class="field-label">Nama Usaha</label>
+                    <input type="text" id="inputBizName" class="field-input" required>
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Bidang Usaha</label>
+                    <input type="text" id="inputBizType" class="field-input">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Pemilik & Alamat</label>
+                    <input type="text" id="inputBizOwner" class="field-input">
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-top:4px;">
+                    <button type="button" onclick="resetDemoData()" style="background:none; border:none; color:var(--rose-700); font-size:11.5px; font-weight:700; cursor:pointer;">Reset Data</button>
+                    <button type="submit" class="btn-save-primary">Simpan Profil</button>
+                </div>
+            </form>
+
         </div>
     </div>
 
@@ -1717,9 +1754,8 @@
             doc, 
             getDocs, 
             setDoc, 
-            deleteDoc, 
-            query, 
-            where 
+            getDoc,
+            deleteDoc 
         } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -1747,6 +1783,7 @@
         window.doc = doc;
         window.getDocs = getDocs;
         window.setDoc = setDoc;
+        window.getDoc = getDoc;
         window.deleteDoc = deleteDoc;
     </script>
 
@@ -1793,7 +1830,6 @@
         }
 
         async function loadState() {
-            // Check Local Storage first for offline mode
             try {
                 const rawBiz = localStorage.getItem(STORAGE_BIZ_KEY);
                 if (rawBiz) bizProfile = { ...bizProfile, ...JSON.parse(rawBiz) };
@@ -1815,18 +1851,30 @@
 
         async function syncLocalToFirebase(user) {
             try {
+                // Fetch Profile from Firestore if exists
+                const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
+                const userDocSnap = await window.getDoc(userDocRef);
+                if (userDocSnap.exists()) {
+                    const cloudData = userDocSnap.data();
+                    if (cloudData.bizProfile) {
+                        bizProfile = { ...bizProfile, ...cloudData.bizProfile };
+                    }
+                } else {
+                    // Save initial profile if user doc doesn't exist
+                    await window.setDoc(userDocRef, { email: user.email, bizProfile });
+                }
+
                 const rawTx = localStorage.getItem(STORAGE_TX_KEY);
                 if (rawTx) {
                     const localTxs = JSON.parse(rawTx);
                     if (Array.isArray(localTxs) && localTxs.length > 0) {
                         for (const tx of localTxs) {
-                            await setDoc(doc(window.firebaseDb, "users", user.uid, "transactions", tx.id), tx);
+                            await window.setDoc(window.doc(window.firebaseDb, "users", user.uid, "transactions", tx.id), tx);
                         }
                         localStorage.removeItem(STORAGE_TX_KEY);
                         showToast('✓ Data lokal berhasil disinkronkan ke Firebase');
                     }
                 }
-                // Fetch from Firebase
                 await fetchFirebaseData(user.uid);
             } catch (err) {
                 console.error("Sync error:", err);
@@ -1835,7 +1883,7 @@
 
         async function fetchFirebaseData(uid) {
             try {
-                const querySnapshot = await getDocs(collection(window.firebaseDb, "users", uid, "transactions"));
+                const querySnapshot = await window.getDocs(window.collection(window.firebaseDb, "users", uid, "transactions"));
                 let cloudTxs = [];
                 querySnapshot.forEach((doc) => {
                     cloudTxs.push(doc.data());
@@ -1843,9 +1891,8 @@
                 if (cloudTxs.length > 0) {
                     transactions = cloudTxs.sort((a, b) => new Date(b.date) - new Date(a.date));
                 } else if (transactions.length > 0) {
-                    // If cloud is empty, upload current transactions
                     for (const tx of transactions) {
-                        await setDoc(doc(window.firebaseDb, "users", uid, "transactions", tx.id), tx);
+                        await window.setDoc(window.doc(window.firebaseDb, "users", uid, "transactions", tx.id), tx);
                     }
                 }
                 renderApp();
@@ -1856,16 +1903,14 @@
 
         async function saveTransactions() {
             if (currentUser) {
-                // Save to Firebase
                 try {
                     for (const tx of transactions) {
-                        await setDoc(doc(window.firebaseDb, "users", currentUser.uid, "transactions", tx.id), tx);
+                        await window.setDoc(window.doc(window.firebaseDb, "users", currentUser.uid, "transactions", tx.id), tx);
                     }
                 } catch (e) {
                     console.error("Save to firebase error:", e);
                 }
             } else {
-                // Save to Local Storage
                 try {
                     localStorage.setItem(STORAGE_TX_KEY, JSON.stringify(transactions));
                 } catch (e) {}
@@ -1875,7 +1920,7 @@
         async function removeTransactionFirebase(id) {
             if (currentUser) {
                 try {
-                    await deleteDoc(doc(window.firebaseDb, "users", currentUser.uid, "transactions", id));
+                    await window.deleteDoc(window.doc(window.firebaseDb, "users", currentUser.uid, "transactions", id));
                 } catch (e) {
                     console.error("Delete error:", e);
                 }
@@ -1905,6 +1950,14 @@
 
         function closeLocalWarningModal() {
             document.getElementById('localWarningModal').classList.add('hidden');
+        }
+
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('formLogin').classList.toggle('hidden', !isLogin);
+            document.getElementById('formRegister').classList.toggle('hidden', isLogin);
+            document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
+            document.getElementById('tabRegisterBtn').classList.toggle('active', !isLogin);
         }
 
         function addPresetNote(text) {
@@ -2082,9 +2135,6 @@
             return 0;
         }
 
-        /* =====================================================================
-           SPEECH RECOGNITION & POP-UP HASIL PEMBICARAAN
-        ===================================================================== */
         function openSpeechResultModal(spokenText) {
             lastSpokenTranscript = spokenText.trim();
             document.getElementById('speechTranscriptText').textContent = `"${lastSpokenTranscript}"`;
@@ -2308,9 +2358,6 @@
             }, 850);
         }
 
-        /* =====================================================================
-           MANUAL FORM & TAB SWITCHING
-        ===================================================================== */
         function switchInputTab(tab) {
             const isSmart = tab === 'smart';
             document.getElementById('panelSmart').classList.toggle('hidden', !isSmart);
@@ -2383,23 +2430,38 @@
         ===================================================================== */
         function updateAuthUI() {
             const loggedUserBox = document.getElementById('loggedInUserBox');
-            const loggedOutButtons = document.getElementById('loggedOutButtons');
-            const loggedUserName = document.getElementById('loggedUserName');
+            const authFormsContainer = document.getElementById('authFormsContainer');
+            const formEditProfile = document.getElementById('formEditProfile');
 
             if (currentUser) {
                 loggedUserBox.classList.remove('hidden');
-                loggedOutButtons.classList.add('hidden');
-                loggedUserName.textContent = currentUser.email;
+                authFormsContainer.classList.add('hidden');
+                formEditProfile.classList.remove('hidden');
+                document.getElementById('loggedUserName').textContent = bizProfile.owner.split('—')[0].trim() || currentUser.email;
+                document.getElementById('loggedUserBiz').textContent = `${bizProfile.name} (${bizProfile.type})`;
+                document.getElementById('modalTitleLabel').textContent = 'Kelola Profil & Akun';
             } else {
                 loggedUserBox.classList.add('hidden');
-                loggedOutButtons.classList.remove('hidden');
+                authFormsContainer.classList.remove('hidden');
+                formEditProfile.classList.add('hidden');
+                document.getElementById('modalTitleLabel').textContent = 'Daftar / Masuk Akun';
             }
         }
 
         async function loginWithGoogle() {
             try {
                 const provider = new window.GoogleAuthProvider();
-                await window.signInWithPopup(window.firebaseAuth, provider);
+                const result = await window.signInWithPopup(window.firebaseAuth, provider);
+                const user = result.user;
+                
+                // Simpan atau ambil profil, password Google tidak mengubah data bisnis yang sudah ada
+                const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
+                const userDocSnap = await window.getDoc(userDocRef);
+                if (!userDocSnap.exists()) {
+                    bizProfile.owner = user.displayName || user.email;
+                    await window.setDoc(userDocRef, { email: user.email, bizProfile });
+                }
+
                 closeBusinessModal();
                 showToast('✓ Berhasil masuk dengan Google');
             } catch (err) {
@@ -2407,17 +2469,18 @@
             }
         }
 
-        async function loginWithEmail() {
-            const email = document.getElementById('inputEmailAuth').value.trim();
-            const pass = document.getElementById('inputPassAuth').value.trim();
+        async function handleEmailLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
             if (!email || !pass) {
                 showToast('Masukkan email dan password');
                 return;
             }
             try {
                 await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
-                document.getElementById('inputEmailAuth').value = '';
-                document.getElementById('inputPassAuth').value = '';
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPass').value = '';
                 closeBusinessModal();
                 showToast('✓ Berhasil masuk');
             } catch (err) {
@@ -2425,21 +2488,46 @@
             }
         }
 
-        async function registerWithEmail() {
-            const email = document.getElementById('inputEmailAuth').value.trim();
-            const pass = document.getElementById('inputPassAuth').value.trim();
-            if (!email || !pass) {
-                showToast('Masukkan email dan password');
+        async function handleEmailRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const bizName = document.getElementById('regBizName').value.trim();
+            const address = document.getElementById('regAddress').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+            const passConfirm = document.getElementById('regPassConfirm').value.trim();
+
+            if (pass !== passConfirm) {
+                showToast('Password dan konfirmasi tidak sama');
                 return;
             }
+
             try {
-                await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
-                document.getElementById('inputEmailAuth').value = '';
-                document.getElementById('inputPassAuth').value = '';
+                const res = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
+                const user = res.user;
+
+                bizProfile = {
+                    name: bizName,
+                    type: 'UMKM / Bisnis',
+                    owner: `${name} — ${address} (${phone})`,
+                    userAccount: email
+                };
+
+                // Simpan profil lengkap ke Firestore
+                await window.setDoc(window.doc(window.firebaseDb, "users", user.uid), {
+                    email,
+                    bizProfile
+                });
+
+                try { localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile)); } catch(e){}
+
+                document.getElementById('formRegister').reset();
                 closeBusinessModal();
-                showToast('✓ Akun berhasil dibuat');
+                renderApp();
+                showToast('✓ Akun berhasil terdaftar & disimpan');
             } catch (err) {
-                showToast('Registrasi gagal: ' + err.message);
+                showToast('Pendaftaran gagal: ' + err.message);
             }
         }
 
@@ -2452,9 +2540,6 @@
             }
         }
 
-        /* =====================================================================
-           FILTERING, ANALYTICS & RENDERING
-        ===================================================================== */
         function setPeriod(period) {
             currentPeriod = period;
             document.querySelectorAll('.period-btn').forEach(btn => {
@@ -2626,12 +2711,20 @@
             document.getElementById('businessModal').classList.add('hidden');
         }
 
-        function saveBusinessProfile(e) {
+        async function saveBusinessProfile(e) {
             e.preventDefault();
             bizProfile.name = document.getElementById('inputBizName').value.trim() || 'Usaha UMKM';
             bizProfile.type = document.getElementById('inputBizType').value.trim() || 'UMKM';
             bizProfile.owner = document.getElementById('inputBizOwner').value.trim();
-            try { localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile)); } catch (err) {}
+            try { 
+                localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile)); 
+                if (currentUser) {
+                    await window.setDoc(window.doc(window.firebaseDb, "users", currentUser.uid), {
+                        email: currentUser.email,
+                        bizProfile
+                    }, { merge: true });
+                }
+            } catch (err) {}
             closeBusinessModal();
             renderApp();
             showToast('✓ Profil disimpan');
@@ -2673,7 +2766,6 @@
             document.getElementById('manualDate').value = getTodayISO(0);
             initSpeechRecognition();
 
-            // Listen to Firebase Auth state change
             const checkAuthInterval = setInterval(() => {
                 if (window.firebaseAuth) {
                     clearInterval(checkAuthInterval);
@@ -2681,17 +2773,14 @@
                         currentUser = user;
                         if (user) {
                             await syncLocalToFirebase(user);
+                        } else {
+                            // Paksa muncul modal pendaftaran/login jika belum ada akun yang aktif/terdaftar
+                            document.getElementById('localWarningModal').classList.remove('hidden');
                         }
                         updateAuthUI();
                     });
                 }
             }, 100);
-
-            if (!localStorage.getItem(STORAGE_BIZ_KEY)) {
-                setTimeout(() => {
-                    document.getElementById('localWarningModal').classList.remove('hidden');
-                }, 1000);
-            }
         });
     </script>
 </body>
