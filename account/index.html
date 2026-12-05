@@ -9,7 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-body: #eef2f6;
+            --bg-body: #0f172a;
+            --bg-body-gradient: radial-gradient(circle at top center, #1e293b 0%, #0f172a 100%);
             --bg-surface: #ffffff;
             --bg-subtle: #f8fafc;
             --bg-dark: #0f172a;
@@ -23,9 +24,9 @@
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border-color: #e2e8f0;
-            --border-card: #94a3b8;
+            --border-card: #334155;
             --radius: 10px;
-            --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.18);
+            --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.3);
         }
 
         * {
@@ -38,7 +39,8 @@
 
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-body);
+            background: var(--bg-body);
+            background-image: var(--bg-body-gradient);
             color: var(--text-main);
             font-size: 14px;
             line-height: 1.5;
@@ -62,15 +64,28 @@
         .card-dark-header {
             background: var(--bg-dark);
             color: #fff;
-            padding: 16px 20px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .card-header-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .card-header-title {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 800;
+        }
+
+        .card-header-subtitle {
+            font-size: 11.5px;
+            color: #94a3b8;
+            font-weight: 500;
         }
 
         .btn-back {
@@ -275,8 +290,11 @@
 
     <div class="auth-container">
         <div class="card-dark-header">
-            <span class="card-header-title" id="modalTitleLabel">Daftar / Masuk Akun</span>
-            <a href="index.html" class="btn-back">← Kembali ke Kas</a>
+            <div class="card-header-top">
+                <span class="card-header-title" id="modalTitleLabel">Daftar / Masuk Akun</span>
+                <a href="index.html" class="btn-back">← Kembali ke Kas</a>
+            </div>
+            <div class="card-header-subtitle">Masuk untuk menyimpan riwayat catatan ke awan</div>
         </div>
 
         <div class="auth-body">
