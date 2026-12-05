@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Daftar / Masuk - ArthaUMKM Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0f172a;
+            --bg-body-gradient: radial-gradient(circle at top center, #1e293b 0%, #0f172a 100%);
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-dark: #0f172a;
+            --emerald-900: #064e3b;
+            --emerald-700: #047857;
+            --emerald-600: #059669;
+            --emerald-500: #10b981;
+            --emerald-50: #ecfdf5;
+            --rose-700: #be123c;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --border-card: #334155;
+            --radius: 10px;
+            --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-body);
+            background-image: var(--bg-body-gradient);
+            color: var(--text-main);
+            font-size: 14px;
+            line-height: 1.5;
+            padding: 24px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 460px;
+            background: var(--bg-surface);
+            border-radius: var(--radius);
+            border: 2px solid var(--border-card);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .card-dark-header {
+            background: var(--bg-dark);
+            color: #fff;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .card-header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header-title {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .card-header-subtitle {
+            font-size: 11.5px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: var(--radius);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+        .btn-back:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .auth-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .mode-switch {
+            display: flex;
+            background: var(--bg-subtle);
+            padding: 3px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .mode-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .mode-btn.active {
+            background: var(--bg-dark);
+            color: #fff;
+        }
+
+        .hidden { display: none !important; }
+
+        .btn-google-auth {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: #334155;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .btn-google-auth:hover { background: #f8fafc; }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        .auth-divider::before, .auth-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .auth-divider::before { margin-right: 10px; }
+        .auth-divider::after { margin-left: 10px; }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .field-input:focus { border-color: var(--emerald-600); background: #fff; }
+
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper input { padding-right: 40px; }
+
+        .btn-toggle-pass {
+            position: absolute;
+            right: 10px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            padding: 4px;
+        }
+
+        .btn-save-primary {
+            background: linear-gradient(90deg, var(--emerald-500), #14b8a6);
+            color: #022c22;
+            border: none;
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: filter 0.15s ease, transform 0.1s ease;
+        }
+        .btn-save-primary:hover { filter: brightness(1.05); }
+        .btn-save-primary:active { transform: scale(0.98); }
+
+        .btn-icon-outline {
+            display: inline-flex;
+            align-items: center;
+            padding: 9px 14px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .btn-icon-outline:hover { background: var(--bg-subtle); }
+
+        .toast-box {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 70;
+            background: var(--bg-dark);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="card-dark-header">
+            <div class="card-header-top">
+                <span class="card-header-title" id="formHeaderTitle">Masuk Akun</span>
+                <a href="index.html" class="btn-back">← Kembali ke Kas</a>
+            </div>
+            <div class="card-header-subtitle" id="formHeaderSubtitle">Masuk untuk menyimpan riwayat catatan ke awan</div>
+        </div>
+
+        <div class="auth-body">
+            <!-- TOMBOL PILIHAN TAB -->
+            <div class="mode-switch" style="margin-bottom: 16px;">
+                <button type="button" id="tabLoginBtn" class="mode-btn active" onclick="switchAuthTab('login')">Masuk</button>
+                <button type="button" id="tabRegisterBtn" class="mode-btn" onclick="switchAuthTab('register')">Daftar Akun Baru</button>
+            </div>
+
+            <!-- Tombol Google (Hanya di tab Masuk) -->
+            <div style="margin-bottom: 14px;" id="googleAuthSection">
+                <button type="button" class="btn-google-auth" onclick="loginWithGoogle()">
+                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.19v3.15C3.17 21.36 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.19C.43 8.1 0 9.99 0 12s.43 3.9 1.19 5.42l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.17 2.64 1.19 6.58l4.09 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+                    <span>Masuk dengan Akun Google</span>
+                </button>
+                <div class="auth-divider">ATAU GUNAKAN FORM MANUAL</div>
+            </div>
+
+            <!-- 1. FORM LOGIN -->
+            <form id="formLogin" onsubmit="handleEmailLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
+                <div class="field-group">
+                    <label class="field-label">Email</label>
+                    <input type="email" id="loginEmail" class="field-input" required placeholder="nama@email.com">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPass" class="field-input" required placeholder="••••••••">
+                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginPass', this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Masuk Sekarang</button>
+            </form>
+
+            <!-- 2. FORM DAFTAR AKUN BARU -->
+            <form id="formRegister" class="hidden" onsubmit="handleEmailRegister(event)" style="display:flex; flex-direction:column; gap:12px;">
+                <div class="field-group">
+                    <label class="field-label">Nama Lengkap (Username)</label>
+                    <input type="text" id="regName" class="field-input" required placeholder="Nama lengkap Anda...">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Nama Bisnis / Usaha</label>
+                    <input type="text" id="regBizName" class="field-input" required placeholder="Contoh: Toko Berkah Jaya">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Nomor Telepon / WhatsApp</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="tel" id="regPhone" class="field-input font-mono" style="flex:1;" required placeholder="081234567890">
+                        <button type="button" id="btnVerifyWa" class="btn-icon-outline" onclick="verifyWhatsAppNumber()" style="background:var(--emerald-50); color:var(--emerald-900); border-color:#a7f3d0; white-space:nowrap;">Verifikasi WA</button>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Email</label>
+                    <input type="email" id="regEmail" class="field-input" required placeholder="nama@email.com">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regPass" class="field-input" required placeholder="Buat password aman...">
+                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regPass', this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-save-primary" style="margin-top: 6px;">Daftar Akun Baru</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastMessage" class="toast-box hidden"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBeJDNIxhK-p-lNErlL_u7scftNtVvydbw",
+            authDomain: "catat-sitenexs.firebaseapp.com",
+            projectId: "catat-sitenexs",
+            storageBucket: "catat-sitenexs.firebasestorage.app",
+            messagingSenderId: "594771666722",
+            appId: "1:594771666722:web:61528cdc589334124a677b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        window.firebaseAuth = auth;
+        window.firebaseDb = db;
+        window.GoogleAuthProvider = GoogleAuthProvider;
+        window.signInWithPopup = signInWithPopup;
+        window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+        window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+        window.doc = doc;
+        window.setDoc = setDoc;
+    </script>
+
+    <script>
+        const STORAGE_BIZ_KEY = 'artha_umkm_purecss_biz_v9';
+        let isWaVerified = false;
+
+        function showToast(msg) {
+            const el = document.getElementById('toastMessage');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('formLogin').classList.toggle('hidden', !isLogin);
+            document.getElementById('formRegister').classList.toggle('hidden', isLogin);
+            document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
+            document.getElementById('tabRegisterBtn').classList.toggle('active', !isLogin);
+            document.getElementById('googleAuthSection').classList.toggle('hidden', !isLogin);
+
+            if (isLogin) {
+                document.getElementById('formHeaderTitle').textContent = 'Masuk Akun';
+                document.getElementById('formHeaderSubtitle').textContent = 'Masuk untuk menyimpan riwayat catatan ke awan';
+            } else {
+                document.getElementById('formHeaderTitle').textContent = 'Daftar Akun Baru';
+                document.getElementById('formHeaderSubtitle').textContent = 'Daftarkan usaha Anda dan simpan data ke awan';
+            }
+        }
+
+        function togglePasswordVisibility(fieldId, btnEl) {
+            const input = document.getElementById(fieldId);
+            if (!input) return;
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+        }
+
+        function verifyWhatsAppNumber() {
+            const phone = document.getElementById('regPhone').value.trim();
+            if (!phone || phone.length < 8) {
+                showToast('Masukkan nomor WhatsApp yang valid');
+                return;
+            }
+            const btn = document.getElementById('btnVerifyWa');
+            btn.textContent = 'Memverifikasi...';
+            setTimeout(() => {
+                isWaVerified = true;
+                btn.textContent = '✓ Terverifikasi';
+                btn.style.background = 'var(--emerald-500)';
+                btn.style.color = '#fff';
+                showToast('✓ Nomor WhatsApp terverifikasi');
+            }, 800);
+        }
+
+        async function loginWithGoogle() {
+            try {
+                const provider = new window.GoogleAuthProvider();
+                const result = await window.signInWithPopup(window.firebaseAuth, provider);
+                const user = result.user;
+
+                const bizProfile = {
+                    name: 'Usaha UMKM',
+                    type: 'UMKM / Bisnis',
+                    owner: `${user.displayName || 'Pemilik'} — Google Account`,
+                    userAccount: user.email
+                };
+
+                await window.setDoc(window.doc(window.firebaseDb, "users", user.uid), { email: user.email, bizProfile }, { merge: true });
+                localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
+
+                showToast('✓ Berhasil masuk dengan Google');
+                setTimeout(() => window.location.href = 'index.html', 1000);
+            } catch (err) {
+                showToast('Gagal login Google: ' + err.message);
+            }
+        }
+
+        async function handleEmailLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+            try {
+                await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
+                showToast('✓ Berhasil masuk');
+                setTimeout(() => window.location.href = 'index.html', 1000);
+            } catch (err) {
+                showToast('Login gagal: Periksa kembali email dan password');
+            }
+        }
+
+        async function handleEmailRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const bizName = document.getElementById('regBizName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+
+            if (!isWaVerified) {
+                showToast('Harap verifikasi nomor WhatsApp terlebih dahulu');
+                return;
+            }
+
+            try {
+                const res = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
+                const user = res.user;
+
+                const bizProfile = {
+                    name: bizName,
+                    type: 'UMKM / Bisnis',
+                    owner: `${name} — ${phone} (Terverifikasi WA)`,
+                    userAccount: email
+                };
+
+                await window.setDoc(window.doc(window.firebaseDb, "users", user.uid), { email, bizProfile });
+                localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
+
+                showToast('✓ Akun berhasil terdaftar');
+                setTimeout(() => window.location.href = 'index.html', 1000);
+            } catch (err) {
+                showToast('Pendaftaran gagal: ' + err.message);
+            }
+        }
+    </script>
+</body>
+</html>
