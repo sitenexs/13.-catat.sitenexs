@@ -1657,11 +1657,15 @@
                             <span>Masuk dengan Akun Google</span>
                         </button>
 
-                        <div class="auth-divider">ATAU WHATSAPP</div>
+                        <div class="auth-divider">ATAU EMAIL & PASSWORD</div>
 
-                        <div style="display:flex; gap:8px;">
-                            <input type="tel" id="inputPhoneAuth" class="field-input font-mono" placeholder="081234567890">
-                            <button type="button" class="btn-whatsapp-auth" style="white-space:nowrap; padding:0 14px;" onclick="loginWithWhatsApp()">Verifikasi</button>
+                        <div style="display:flex; flex-direction:column; gap:8px;">
+                            <input type="email" id="inputEmailAuth" class="field-input" placeholder="email@domain.com">
+                            <input type="password" id="inputPassAuth" class="field-input" placeholder="Password">
+                            <div style="display:flex; gap:8px;">
+                                <button type="button" class="btn-icon-outline" style="flex:1; justify-content:center;" onclick="registerWithEmail()">Daftar</button>
+                                <button type="button" class="btn-save-primary" style="flex:1; justify-content:center;" onclick="loginWithEmail()">Masuk</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1695,6 +1699,57 @@
     <!-- TOAST -->
     <div id="toastMessage" class="toast-box hidden"></div>
 
+    <!-- Firebase SDK Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { 
+            getAuth, 
+            signInWithPopup, 
+            GoogleAuthProvider, 
+            signInWithEmailAndPassword, 
+            createUserWithEmailAndPassword, 
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            doc, 
+            getDocs, 
+            setDoc, 
+            deleteDoc, 
+            query, 
+            where 
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBeJDNIxhK-p-lNErlL_u7scftNtVvydbw",
+            authDomain: "catat-sitenexs.firebaseapp.com",
+            projectId: "catat-sitenexs",
+            storageBucket: "catat-sitenexs.firebasestorage.app",
+            messagingSenderId: "594771666722",
+            appId: "1:594771666722:web:61528cdc589334124a677b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        window.firebaseAuth = auth;
+        window.firebaseDb = db;
+        window.GoogleAuthProvider = GoogleAuthProvider;
+        window.signInWithPopup = signInWithPopup;
+        window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+        window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+        window.signOut = signOut;
+        window.onAuthStateChanged = onAuthStateChanged;
+        window.collection = collection;
+        window.doc = doc;
+        window.getDocs = getDocs;
+        window.setDoc = setDoc;
+        window.deleteDoc = deleteDoc;
+    </script>
+
     <script>
         const STORAGE_TX_KEY = 'artha_umkm_purecss_tx_v8';
         const STORAGE_BIZ_KEY = 'artha_umkm_purecss_biz_v8';
@@ -1708,6 +1763,7 @@
         let recognition = null;
         let isListening = false;
         let micPermissionGranted = false;
+        let currentUser = null;
 
         let bizProfile = {
             name: 'Kopi Senja Roastery',
@@ -1736,7 +1792,8 @@
             ];
         }
 
-        function loadState() {
+        async function loadState() {
+            // Check Local Storage first for offline mode
             try {
                 const rawBiz = localStorage.getItem(STORAGE_BIZ_KEY);
                 if (rawBiz) bizProfile = { ...bizProfile, ...JSON.parse(rawBiz) };
@@ -1749,17 +1806,80 @@
                     transactions = Array.isArray(parsed) && parsed.length > 0 ? parsed : getSeedTransactions();
                 } else {
                     transactions = getSeedTransactions();
-                    saveTransactions();
                 }
             } catch (e) {
                 transactions = getSeedTransactions();
             }
+            renderApp();
         }
 
-        function saveTransactions() {
+        async function syncLocalToFirebase(user) {
             try {
-                localStorage.setItem(STORAGE_TX_KEY, JSON.stringify(transactions));
-            } catch (e) {}
+                const rawTx = localStorage.getItem(STORAGE_TX_KEY);
+                if (rawTx) {
+                    const localTxs = JSON.parse(rawTx);
+                    if (Array.isArray(localTxs) && localTxs.length > 0) {
+                        for (const tx of localTxs) {
+                            await setDoc(doc(window.firebaseDb, "users", user.uid, "transactions", tx.id), tx);
+                        }
+                        localStorage.removeItem(STORAGE_TX_KEY);
+                        showToast('✓ Data lokal berhasil disinkronkan ke Firebase');
+                    }
+                }
+                // Fetch from Firebase
+                await fetchFirebaseData(user.uid);
+            } catch (err) {
+                console.error("Sync error:", err);
+            }
+        }
+
+        async function fetchFirebaseData(uid) {
+            try {
+                const querySnapshot = await getDocs(collection(window.firebaseDb, "users", uid, "transactions"));
+                let cloudTxs = [];
+                querySnapshot.forEach((doc) => {
+                    cloudTxs.push(doc.data());
+                });
+                if (cloudTxs.length > 0) {
+                    transactions = cloudTxs.sort((a, b) => new Date(b.date) - new Date(a.date));
+                } else if (transactions.length > 0) {
+                    // If cloud is empty, upload current transactions
+                    for (const tx of transactions) {
+                        await setDoc(doc(window.firebaseDb, "users", uid, "transactions", tx.id), tx);
+                    }
+                }
+                renderApp();
+            } catch (e) {
+                console.error("Fetch error:", e);
+            }
+        }
+
+        async function saveTransactions() {
+            if (currentUser) {
+                // Save to Firebase
+                try {
+                    for (const tx of transactions) {
+                        await setDoc(doc(window.firebaseDb, "users", currentUser.uid, "transactions", tx.id), tx);
+                    }
+                } catch (e) {
+                    console.error("Save to firebase error:", e);
+                }
+            } else {
+                // Save to Local Storage
+                try {
+                    localStorage.setItem(STORAGE_TX_KEY, JSON.stringify(transactions));
+                } catch (e) {}
+            }
+        }
+
+        async function removeTransactionFirebase(id) {
+            if (currentUser) {
+                try {
+                    await deleteDoc(doc(window.firebaseDb, "users", currentUser.uid, "transactions", id));
+                } catch (e) {
+                    console.error("Delete error:", e);
+                }
+            }
         }
 
         function formatRupiah(num) {
@@ -1847,7 +1967,7 @@
             document.getElementById('livePreviewCard').classList.add('hidden');
         }
 
-        function saveParsedTransactions() {
+        async function saveParsedTransactions() {
             if (parsedDrafts.length === 0) return;
             const count = parsedDrafts.length;
             parsedDrafts.forEach((item, idx) => {
@@ -1859,10 +1979,10 @@
                     date: item.date
                 });
             });
-            saveTransactions();
+            await saveTransactions();
             clearDrafts();
             renderApp();
-            showToast(`✓ ${count} transaksi tersimpan ke lokal`);
+            showToast(`✓ ${count} transaksi tersimpan`);
         }
 
         function parseSingleLine(rawLine, lineIndex) {
@@ -2040,7 +2160,7 @@
             document.getElementById('speechResultModal').classList.add('hidden');
         }
 
-        function confirmSaveSpeechModal() {
+        async function confirmSaveSpeechModal() {
             const validItems = speechModalDrafts.filter(item => item.note.trim() && item.amount > 0);
             if (validItems.length === 0) {
                 showToast('Masukkan nominal angka di deskripsi');
@@ -2055,10 +2175,10 @@
                     date: item.date
                 });
             });
-            saveTransactions();
+            await saveTransactions();
             closeSpeechModal();
             renderApp();
-            showToast(`✓ ${validItems.length} transaksi tersimpan ke lokal`);
+            showToast(`✓ ${validItems.length} transaksi tersimpan`);
         }
 
         function initSpeechRecognition() {
@@ -2205,7 +2325,7 @@
             document.getElementById('btnTypeOut').className = 'type-radio-btn' + (type === 'expense' ? ' selected-out' : '');
         }
 
-        function submitManualForm(e) {
+        async function submitManualForm(e) {
             e.preventDefault();
             const editId = document.getElementById('editTxId').value;
             const amount = parseInt(document.getElementById('manualAmount').value, 10);
@@ -2220,10 +2340,10 @@
                 showToast('✓ Transaksi diperbarui');
             } else {
                 transactions.unshift({ id: 'tx-' + Date.now(), type: manualType, amount, date, note });
-                showToast('✓ Transaksi tersimpan ke lokal');
+                showToast('✓ Transaksi tersimpan');
             }
 
-            saveTransactions();
+            await saveTransactions();
             resetManualForm();
             renderApp();
         }
@@ -2250,58 +2370,86 @@
             setManualType('income');
         }
 
-        function deleteTransaction(id) {
+        async function deleteTransaction(id) {
             transactions = transactions.filter(t => t.id !== id);
-            saveTransactions();
+            await saveTransactions();
+            await removeTransactionFirebase(id);
             renderApp();
             showToast('Transaksi dihapus');
         }
 
         /* =====================================================================
-           AUTH & PROFIL USAHA
+           FIREBASE AUTHENTICATION & PROFIL USAHA
         ===================================================================== */
         function updateAuthUI() {
             const loggedUserBox = document.getElementById('loggedInUserBox');
             const loggedOutButtons = document.getElementById('loggedOutButtons');
             const loggedUserName = document.getElementById('loggedUserName');
 
-            if (bizProfile.userAccount) {
+            if (currentUser) {
                 loggedUserBox.classList.remove('hidden');
                 loggedOutButtons.classList.add('hidden');
-                loggedUserName.textContent = bizProfile.userAccount;
+                loggedUserName.textContent = currentUser.email;
             } else {
                 loggedUserBox.classList.add('hidden');
                 loggedOutButtons.classList.remove('hidden');
             }
         }
 
-        function loginWithGoogle() {
-            bizProfile.userAccount = 'raka.pratama@gmail.com (Google)';
-            try { localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile)); } catch(e){}
-            updateAuthUI();
-            closeBusinessModal();
-            showToast('✓ Berhasil masuk dengan Google');
+        async function loginWithGoogle() {
+            try {
+                const provider = new window.GoogleAuthProvider();
+                await window.signInWithPopup(window.firebaseAuth, provider);
+                closeBusinessModal();
+                showToast('✓ Berhasil masuk dengan Google');
+            } catch (err) {
+                showToast('Gagal login Google: ' + err.message);
+            }
         }
 
-        function loginWithWhatsApp() {
-            const phone = document.getElementById('inputPhoneAuth').value.trim();
-            if (!phone || phone.length < 9) {
-                showToast('Masukkan nomor WhatsApp yang valid');
+        async function loginWithEmail() {
+            const email = document.getElementById('inputEmailAuth').value.trim();
+            const pass = document.getElementById('inputPassAuth').value.trim();
+            if (!email || !pass) {
+                showToast('Masukkan email dan password');
                 return;
             }
-            bizProfile.userAccount = `${phone} (WhatsApp)`;
-            try { localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile)); } catch(e){}
-            updateAuthUI();
-            document.getElementById('inputPhoneAuth').value = '';
-            closeBusinessModal();
-            showToast('✓ Berhasil verifikasi WhatsApp');
+            try {
+                await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
+                document.getElementById('inputEmailAuth').value = '';
+                document.getElementById('inputPassAuth').value = '';
+                closeBusinessModal();
+                showToast('✓ Berhasil masuk');
+            } catch (err) {
+                showToast('Login gagal: ' + err.message);
+            }
         }
 
-        function logoutAccount() {
-            bizProfile.userAccount = null;
-            try { localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile)); } catch(e){}
-            updateAuthUI();
-            showToast('Akun keluar');
+        async function registerWithEmail() {
+            const email = document.getElementById('inputEmailAuth').value.trim();
+            const pass = document.getElementById('inputPassAuth').value.trim();
+            if (!email || !pass) {
+                showToast('Masukkan email dan password');
+                return;
+            }
+            try {
+                await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
+                document.getElementById('inputEmailAuth').value = '';
+                document.getElementById('inputPassAuth').value = '';
+                closeBusinessModal();
+                showToast('✓ Akun berhasil dibuat');
+            } catch (err) {
+                showToast('Registrasi gagal: ' + err.message);
+            }
+        }
+
+        async function logoutAccount() {
+            try {
+                await window.signOut(window.firebaseAuth);
+                showToast('Akun keluar');
+            } catch (err) {
+                showToast('Gagal keluar');
+            }
         }
 
         /* =====================================================================
@@ -2524,9 +2672,22 @@
             loadState();
             document.getElementById('manualDate').value = getTodayISO(0);
             initSpeechRecognition();
-            renderApp();
 
-            if (!bizProfile.userAccount) {
+            // Listen to Firebase Auth state change
+            const checkAuthInterval = setInterval(() => {
+                if (window.firebaseAuth) {
+                    clearInterval(checkAuthInterval);
+                    window.onAuthStateChanged(window.firebaseAuth, async (user) => {
+                        currentUser = user;
+                        if (user) {
+                            await syncLocalToFirebase(user);
+                        }
+                        updateAuthUI();
+                    });
+                }
+            }, 100);
+
+            if (!localStorage.getItem(STORAGE_BIZ_KEY)) {
                 setTimeout(() => {
                     document.getElementById('localWarningModal').classList.remove('hidden');
                 }, 1000);
