@@ -264,16 +264,16 @@
         <div class="card-dark-header">
             <div class="card-header-top">
                 <span class="card-header-title">Masuk Akun</span>
-                <a href="../index.html" class="btn-back">← Kembali</a>
+                <a href="https://catat.sitenexs.com" class="btn-back">← Kembali</a>
             </div>
             <div class="card-header-subtitle">Masuk untuk menyimpan riwayat catatan ke awan</div>
         </div>
 
         <div class="auth-body">
-            <!-- Navigasi Tab (Pindah ke https://catat.sitenexs.com/) -->
+            <!-- Navigasi Tab -->
             <div class="mode-switch" style="margin-bottom: 16px;">
                 <button type="button" class="mode-btn active">Masuk</button>
-                <a href="https://catat.sitenexs.com/register" class="mode-btn" style="text-align: center;">Daftar Akun Baru</a>
+                <a href="https://catat.sitenexs.com/register/" class="mode-btn" style="text-align: center;">Daftar Akun Baru</a>
             </div>
 
             <!-- Tombol Google -->
@@ -310,7 +310,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBeJDNIxhK-p-lNErlL_u7scftNtVvydbw",
@@ -331,7 +331,7 @@
         window.signInWithPopup = signInWithPopup;
         window.signInWithEmailAndPassword = signInWithEmailAndPassword;
         window.doc = doc;
-        window.setDoc = setDoc;
+        window.getDoc = getDoc;
     </script>
 
     <script>
@@ -358,18 +358,23 @@
                 const result = await window.signInWithPopup(window.firebaseAuth, provider);
                 const user = result.user;
 
-                const bizProfile = {
-                    name: 'Usaha UMKM',
-                    type: 'UMKM / Bisnis',
-                    owner: `${user.displayName || 'Pemilik'} — Google Account`,
-                    userAccount: user.email
-                };
+                // Cek apakah data user sudah ada di Firestore
+                const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
+                const userDocSnap = await window.getDoc(userDocRef);
 
-                await window.setDoc(window.doc(window.firebaseDb, "users", user.uid), { email: user.email, bizProfile }, { merge: true });
-                localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
-
-                showToast('✓ Berhasil masuk dengan Google');
-                setTimeout(() => window.location.href = '../index.html', 1000);
+                if (!userDocSnap.exists()) {
+                    // Jika belum terdaftar di database, arahkan ke halaman register
+                    showToast('Akun belum terdaftar. Mengalihkan ke pendaftaran...');
+                    setTimeout(() => window.location.href = 'https://catat.sitenexs.com/register/', 1000);
+                } else {
+                    // Jika sudah terdaftar, simpan data lokal dan arahkan ke domain utama
+                    const data = userDocSnap.data();
+                    if (data.bizProfile) {
+                        localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(data.bizProfile));
+                    }
+                    showToast('✓ Berhasil masuk');
+                    setTimeout(() => window.location.href = 'https://catat.sitenexs.com', 1000);
+                }
             } catch (err) {
                 showToast('Gagal login Google: ' + err.message);
             }
@@ -380,9 +385,26 @@
             const email = document.getElementById('loginEmail').value.trim();
             const pass = document.getElementById('loginPass').value.trim();
             try {
-                await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
-                showToast('✓ Berhasil masuk');
-                setTimeout(() => window.location.href = '../index.html', 1000);
+                const userCredential = await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
+                const user = userCredential.user;
+
+                // Cek apakah data user sudah ada di Firestore
+                const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
+                const userDocSnap = await window.getDoc(userDocRef);
+
+                if (!userDocSnap.exists()) {
+                    // Jika belum terdaftar di database, arahkan ke halaman register
+                    showToast('Akun belum terdaftar. Mengalihkan ke pendaftaran...');
+                    setTimeout(() => window.location.href = 'https://catat.sitenexs.com/register/', 1000);
+                } else {
+                    // Jika sudah terdaftar, simpan data lokal dan arahkan ke domain utama
+                    const data = userDocSnap.data();
+                    if (data.bizProfile) {
+                        localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(data.bizProfile));
+                    }
+                    showToast('✓ Berhasil masuk');
+                    setTimeout(() => window.location.href = 'https://catat.sitenexs.com', 1000);
+                }
             } catch (err) {
                 showToast('Login gagal: Periksa kembali email dan password');
             }
