@@ -268,7 +268,7 @@
     <div class="auth-container">
         <div class="card-dark-header">
             <span class="card-header-title" id="modalTitleLabel">Daftar / Masuk Akun</span>
-            <a href="index.html" class="btn-back">← Kembali ke Kas</a>
+            <a href="https://catat.sitenexs.com/" class="btn-back">← Kembali ke Kas</a>
         </div>
 
         <div class="auth-body">
@@ -498,7 +498,7 @@
                     if (data.bizProfile) bizProfile = { ...bizProfile, ...data.bizProfile };
                 }
                 showToast('✓ Berhasil masuk dengan Google');
-                setTimeout(() => window.location.href = 'index.html', 1000);
+                setTimeout(() => window.location.href = 'https://catat.sitenexs.com/', 1000);
             } catch (err) {
                 showToast('Gagal login Google: ' + err.message);
             }
@@ -511,7 +511,7 @@
             try {
                 await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
                 showToast('✓ Berhasil masuk');
-                setTimeout(() => window.location.href = 'index.html', 1000);
+                setTimeout(() => window.location.href = 'https://catat.sitenexs.com/', 1000);
             } catch (err) {
                 showToast('Login gagal: ' + err.message);
             }
@@ -545,7 +545,7 @@
                 localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
 
                 showToast('✓ Akun berhasil terdaftar');
-                setTimeout(() => window.location.href = 'index.html', 1000);
+                setTimeout(() => window.location.href = 'https://catat.sitenexs.com/', 1000);
             } catch (err) {
                 showToast('Pendaftaran gagal: ' + err.message);
             }
