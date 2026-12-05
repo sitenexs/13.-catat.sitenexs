@@ -83,7 +83,9 @@
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
+            transition: background 0.15s ease;
         }
+        .btn-back:hover { background: rgba(255, 255, 255, 0.2); }
 
         .auth-body {
             padding: 18px;
@@ -194,6 +196,7 @@
             font-weight: 600;
             color: var(--text-main);
             outline: none;
+            transition: border-color 0.2s ease;
         }
 
         .field-input:focus { border-color: var(--emerald-600); background: #fff; }
@@ -231,7 +234,9 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
+            transition: filter 0.15s ease;
         }
+        .btn-save-primary:hover { filter: brightness(1.05); }
 
         .btn-icon-outline {
             display: inline-flex;
@@ -268,7 +273,7 @@
     <div class="auth-container">
         <div class="card-dark-header">
             <span class="card-header-title" id="modalTitleLabel">Daftar / Masuk Akun</span>
-            <a href="https://catat.sitenexs.com/" class="btn-back">← Kembali ke Kas</a>
+            <a href="index.html" class="btn-back">← Kembali ke Kas</a>
         </div>
 
         <div class="auth-body">
@@ -291,7 +296,7 @@
                     <button type="button" id="tabRegisterBtn" class="mode-btn" onclick="switchAuthTab('register')">Daftar Akun Baru</button>
                 </div>
 
-                <div style="margin-bottom: 12px;">
+                <div style="margin-bottom: 12px;" id="googleAuthSection">
                     <button type="button" class="btn-google-auth" onclick="loginWithGoogle()">
                         <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.19v3.15C3.17 21.36 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.19C.43 8.1 0 9.99 0 12s.43 3.9 1.19 5.42l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.24 0 3.17 2.64 1.19 6.58l4.09 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
                         <span>Masuk dengan Akun Google</span>
@@ -317,8 +322,11 @@
                     <button type="submit" class="btn-save-primary" style="margin-top: 4px;">Masuk Sekarang</button>
                 </form>
 
-                <!-- FORM DAFTAR -->
+                <!-- FORM DAFTAR (Juga dipakai untuk melengkapi data Google jika belum terdaftar) -->
                 <form id="formRegister" class="hidden" onsubmit="handleEmailRegister(event)" style="display:flex; flex-direction:column; gap:10px;">
+                    <div id="registerNoticeBox" style="font-size:11px; font-weight:700; color:var(--emerald-900); background:var(--emerald-50); padding:8px; border-radius:var(--radius); border:1px solid #a7f3d0;" class="hidden">
+                        Email Google Anda belum terdaftar. Silakan lengkapi data usaha untuk melanjutkan pendaftaran.
+                    </div>
                     <div class="field-group">
                         <label class="field-label">Nama Lengkap (Username)</label>
                         <input type="text" id="regName" class="field-input" required placeholder="Nama kamu...">
@@ -338,7 +346,7 @@
                         <label class="field-label">Email</label>
                         <input type="email" id="regEmail" class="field-input" required placeholder="email kamu...">
                     </div>
-                    <div class="field-group">
+                    <div class="field-group" id="regPasswordGroup">
                         <label class="field-label">Password</label>
                         <div class="password-wrapper">
                             <input type="password" id="regPass" class="field-input" required placeholder="buat password...">
@@ -411,6 +419,7 @@
     <script>
         const STORAGE_BIZ_KEY = 'artha_umkm_purecss_biz_v9';
         let currentUser = null;
+        let pendingGoogleUser = null; // Menyimpan data user Google yang belum terdaftar di database
         let isWaVerified = false;
         let bizProfile = {
             name: 'Usaha UMKM',
@@ -429,10 +438,17 @@
 
         function switchAuthTab(tab) {
             const isLogin = tab === 'login';
+            pendingGoogleUser = null; // Reset pending state jika pindah tab manual
+            document.getElementById('registerNoticeBox').classList.add('hidden');
+            document.getElementById('regEmail').readOnly = false;
+            document.getElementById('regPasswordGroup').classList.remove('hidden');
+            document.getElementById('regPass').required = true;
+
             document.getElementById('formLogin').classList.toggle('hidden', !isLogin);
             document.getElementById('formRegister').classList.toggle('hidden', isLogin);
             document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
             document.getElementById('tabRegisterBtn').classList.toggle('active', !isLogin);
+            document.getElementById('googleAuthSection').classList.toggle('hidden', !isLogin);
         }
 
         function togglePasswordVisibility(fieldId, btnEl) {
@@ -464,7 +480,7 @@
             const authFormsContainer = document.getElementById('authFormsContainer');
             const formEditProfile = document.getElementById('formEditProfile');
 
-            if (currentUser) {
+            if (currentUser && !pendingGoogleUser) {
                 loggedUserBox.classList.remove('hidden');
                 authFormsContainer.classList.add('hidden');
                 formEditProfile.classList.remove('hidden');
@@ -488,17 +504,30 @@
                 const provider = new window.GoogleAuthProvider();
                 const result = await window.signInWithPopup(window.firebaseAuth, provider);
                 const user = result.user;
+
+                // Cek apakah data profil user sudah ada di Firestore
                 const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
                 const userDocSnap = await window.getDoc(userDocRef);
+
                 if (!userDocSnap.exists()) {
-                    bizProfile.owner = user.displayName || user.email;
-                    await window.setDoc(userDocRef, { email: user.email, bizProfile });
+                    // Jika BELUM terdaftar di database, arahkan ke form pendaftaran & batalkan auto-login ke halaman utama
+                    pendingGoogleUser = user;
+                    switchAuthTab('register');
+                    document.getElementById('registerNoticeBox').classList.remove('hidden');
+                    document.getElementById('regName').value = user.displayName || '';
+                    document.getElementById('regEmail').value = user.email || '';
+                    document.getElementById('regEmail').readOnly = true;
+                    // Sembunyikan field password karena login via Google
+                    document.getElementById('regPasswordGroup').classList.add('hidden');
+                    document.getElementById('regPass').required = false;
+                    showToast('Email belum terdaftar. Silakan lengkapi data.');
                 } else {
+                    // Jika sudah terdaftar, ambil profil dan masuk ke aplikasi
                     const data = userDocSnap.data();
                     if (data.bizProfile) bizProfile = { ...bizProfile, ...data.bizProfile };
+                    showToast('✓ Berhasil masuk dengan Google');
+                    setTimeout(() => window.location.href = 'index.html', 1000);
                 }
-                showToast('✓ Berhasil masuk dengan Google');
-                setTimeout(() => window.location.href = 'https://catat.sitenexs.com/', 1000);
             } catch (err) {
                 showToast('Gagal login Google: ' + err.message);
             }
@@ -511,7 +540,7 @@
             try {
                 await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
                 showToast('✓ Berhasil masuk');
-                setTimeout(() => window.location.href = 'https://catat.sitenexs.com/', 1000);
+                setTimeout(() => window.location.href = 'index.html', 1000);
             } catch (err) {
                 showToast('Login gagal: ' + err.message);
             }
@@ -531,8 +560,12 @@
             }
 
             try {
-                const res = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
-                const user = res.user;
+                let user = pendingGoogleUser;
+                if (!user) {
+                    // Pendaftaran manual dengan email & password baru
+                    const res = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
+                    user = res.user;
+                }
 
                 bizProfile = {
                     name: bizName,
@@ -545,7 +578,8 @@
                 localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
 
                 showToast('✓ Akun berhasil terdaftar');
-                setTimeout(() => window.location.href = 'https://catat.sitenexs.com/', 1000);
+                pendingGoogleUser = null;
+                setTimeout(() => window.location.href = 'index.html', 1000);
             } catch (err) {
                 showToast('Pendaftaran gagal: ' + err.message);
             }
@@ -570,6 +604,7 @@
         async function logoutAccount() {
             try {
                 await window.signOut(window.firebaseAuth);
+                pendingGoogleUser = null;
                 showToast('Akun keluar');
             } catch (err) {
                 showToast('Gagal keluar');
@@ -590,7 +625,7 @@
                     clearInterval(checkAuthInterval);
                     window.onAuthStateChanged(window.firebaseAuth, async (user) => {
                         currentUser = user;
-                        if (user) {
+                        if (user && !pendingGoogleUser) {
                             const userDocRef = window.doc(window.firebaseDb, "users", user.uid);
                             const userDocSnap = await window.getDoc(userDocRef);
                             if (userDocSnap.exists() && userDocSnap.data().bizProfile) {
