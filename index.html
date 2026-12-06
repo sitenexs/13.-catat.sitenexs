@@ -1595,7 +1595,10 @@
         async function loadState() {
             try {
                 const rawBiz = localStorage.getItem(STORAGE_BIZ_KEY);
-                if (rawBiz) bizProfile = { ...bizProfile, ...JSON.parse(rawBiz) };
+                if (rawBiz) {
+                    const parsedBiz = JSON.parse(rawBiz);
+                    bizProfile = { ...bizProfile, ...parsedBiz };
+                }
             } catch (e) {}
 
             try {
@@ -1625,6 +1628,7 @@
                     if (cloudData.noTelepon) bizProfile.noTelepon = cloudData.noTelepon;
                     if (cloudData.waVerified !== undefined) bizProfile.waVerified = cloudData.waVerified;
                     bizProfile.userAccount = user.email;
+                    localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
                 } else {
                     bizProfile.userAccount = user.email;
                     await window.setDoc(userDocRef, { email: user.email, bizProfile });
