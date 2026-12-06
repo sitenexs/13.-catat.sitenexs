@@ -718,7 +718,8 @@
                 localStorage.setItem(STORAGE_BIZ_KEY, JSON.stringify(bizProfile));
 
                 showToast('✓ Akun berhasil terdaftar & tersinkronisasi');
-                setTimeout(() => window.location.href = 'index.html', 1000);
+                // Diarahkan langsung ke https://catat.sitenexs.com setelah berhasil daftar
+                setTimeout(() => window.location.href = 'https://catat.sitenexs.com', 1000);
             } catch (err) {
                 showToast('Pendaftaran gagal: ' + err.message);
             }
